@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+
+    <title>Tang Sonika — Software Engineer & Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Tang Sonika is a Software Engineering student at CADT and full-stack developer building user-first digital products."
+    />
+    <meta name="author" content="Tang Sonika" />
+    <link rel="canonical" href="https://sonika-tang.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tang Sonika — Portfolio" />
+    <meta property="og:title" content="Tang Sonika — Software Engineer & Full-Stack Developer" />
+    <meta property="og:description" content="Full-stack developer building user-first digital products. Student, leader, international intern in Japan." />
+    <meta property="og:url" content="https://sonika-tang.vercel.app/" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tang Sonika — Software Engineer & Full-Stack Developer" />
+    <meta name="twitter:description" content="Full-stack developer building user-first digital products." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Fonts: preconnect + display swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tang Sonika",
+        "alternateName": "Sonika Tang",
+        "jobTitle": "Software Engineer & Full-Stack Developer",
+        "url": "https://sonika-tang.vercel.app/",
+        "email": "sonikatang630@gmail.com",
+        "telephone": "+855 16 974 060",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Phnom Penh",
+          "addressCountry": "Cambodia"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Cambodia Academy of Digital Technology (CADT)" },
+          { "@type": "CollegeOrUniversity", "name": "American University of Phnom Penh" }
+        ],
+        "knowsLanguage": ["Khmer", "English", "Japanese"],
+        "sameAs": [
+          "https://github.com/sonika-tang",
+          "https://www.linkedin.com/in/sonika-tang/"
+        ]
+      }
+    </script>
+
+    <script>
+      // Prevent theme flash: apply stored/system theme before paint
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var d = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", d);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

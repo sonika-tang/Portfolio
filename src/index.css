@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm paper / ink. Neutral, editorial. No color accents. */
+    --paper: 40 24% 98%;        /* warm off-white background */
+    --paper-2: 40 16% 96%;      /* raised surface */
+    --ink: 30 8% 12%;           /* near-black warm ink */
+    --ink-2: 30 6% 32%;         /* secondary text */
+    --ink-3: 30 5% 52%;         /* tertiary / captions */
+    --line: 34 12% 88%;         /* hairline rules */
+    --line-2: 34 10% 82%;       /* stronger rule */
+    /* The single accent — a muted clay. Used sparingly: status, markers, active nav. */
+    --accent: 14 42% 42%;
+    --selection: 44 40% 84%;
+  }
+
+  .dark {
+    --paper: 30 7% 7%;
+    --paper-2: 30 6% 11%;
+    --ink: 40 18% 92%;
+    --ink-2: 40 8% 66%;
+    --ink-3: 40 6% 48%;
+    --line: 34 6% 20%;
+    --line-2: 34 6% 26%;
+    --accent: 16 46% 58%;
+    --selection: 34 12% 28%;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: hsl(var(--selection));
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--line-2));
+    border-radius: 9999px;
+    border: 4px solid hsl(var(--paper));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Editorial measure: generous margins, strict max width */
+  .measure {
+    @apply mx-auto w-full max-w-[72rem] px-6 sm:px-10 lg:px-16;
+  }
+  .measure-tight {
+    @apply mx-auto w-full max-w-[46rem] px-6 sm:px-10;
+  }
+
+  /* Small caps label — the recurring editorial device */
+  .label {
+    @apply text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink-3;
+  }
+
+  /* Underline-on-hover link */
+  .a-underline {
+    @apply relative inline text-ink transition-colors;
+    background-image: linear-gradient(hsl(var(--ink)), hsl(var(--ink)));
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 1px;
+  }
+  .a-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  .rule {
+    @apply border-t border-line;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-ink/70 focus-visible:ring-offset-4 focus-visible:ring-offset-paper;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
