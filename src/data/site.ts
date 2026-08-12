@@ -8,7 +8,7 @@ export const site = {
   email: "sonikatang630@gmail.com",
   phone: "+855 16 974 060",
   resumeUrl: "/Sonika_Tang-CV.pdf",
-  url: "https://sonika-tang.vercel.app",
+  url: "https://sonika-tang-portfolio.vercel.app",
   socials: {
     github: "https://github.com/sonika-tang",
     linkedin: "https://www.linkedin.com/in/sonika-tang/",
