@@ -64,7 +64,7 @@ export const achievements: Achievement[] = [
     date: "2024 - 2025",
     org: "Various",
     description:
-      "Proven track record of leading and participating in various technology and innovation contests. (Add specific competition names, placements and photos.)",
+      "Champion Award in Next-Gen Engagement Program-Batch II organized by department of Computer Science in Cambodia Academy of Digital Technology (CADT)",
     media: [{ src: "/achievements/competitions.jpg", caption: "Competitions" }],
   },
 ];
