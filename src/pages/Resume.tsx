@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
 import { education, languages, skillGroups, references } from "@/data/about";
 import { experiences } from "@/data/experience";
-import { allProjects } from "@/data/projects";
+import { featuredProjects } from "@/data/projects";
 
 function Entry({
   title,
@@ -86,7 +86,7 @@ export default function Resume() {
 
         <Block label="03" title="Selected projects">
           <ul>
-            {allProjects.slice(0, 6).map((p) => (
+            {featuredProjects.map((p) => (
               <Entry key={p.slug} title={p.title} subtitle={`${p.role} · ${p.category}`} period={p.period} detail={p.summary} />
             ))}
           </ul>

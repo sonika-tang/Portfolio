@@ -11,7 +11,7 @@ export default function Projects() {
     <>
       <Seo
         title="Work"
-        description="Selected work — full case studies across full-stack web, mobile and enterprise systems, from a Khmer-first marketplace to a system built in Japan."
+        description="Selected work — case studies across web, mobile, data and machine learning, from a Khmer news search engine to a live system for a Japanese company."
         path="/projects"
       />
       <PageHeader

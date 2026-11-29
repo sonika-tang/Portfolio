@@ -47,62 +47,68 @@ function ExperienceEntry({ exp, n }: { exp: Experience; n: string }) {
                 ))}
               </ul>
             </div>
-            <div>
-              <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink-3">
-                Results
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {exp.results.map((a) => (
-                  <li key={a} className="border-t border-line pt-2.5 text-[0.96rem] leading-relaxed text-ink-2">
-                    {a}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {exp.results.length > 0 && (
+              <div>
+                <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                  Results
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  {exp.results.map((a) => (
+                    <li key={a} className="border-t border-line pt-2.5 text-[0.96rem] leading-relaxed text-ink-2">
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
         {/* Challenges — narrative blocks */}
-        <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-[12rem_1fr]">
-          <div className="hidden md:block">
-            <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink-3">
-              Challenges
-            </h3>
+        {exp.challenges.length > 0 && (
+          <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-[12rem_1fr]">
+            <div className="hidden md:block">
+              <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                Challenges
+              </h3>
+            </div>
+            <ol className="max-w-prose space-y-7">
+              {exp.challenges.map((c, i) => (
+                <li key={c.title} className="grid grid-cols-[auto_1fr] gap-x-5">
+                  <span className="font-mono text-[0.8rem] text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h4 className="text-[1.05rem] font-semibold leading-snug text-ink">{c.title}</h4>
+                    <p className="mt-2 text-[0.98rem] leading-relaxed text-ink-2">{c.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="max-w-prose space-y-7">
-            {exp.challenges.map((c, i) => (
-              <li key={c.title} className="grid grid-cols-[auto_1fr] gap-x-5">
-                <span className="font-mono text-[0.8rem] text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h4 className="text-[1.05rem] font-semibold leading-snug text-ink">{c.title}</h4>
-                  <p className="mt-2 text-[0.98rem] leading-relaxed text-ink-2">{c.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        )}
 
         {/* Lessons + gallery */}
         <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-[12rem_1fr]">
           <div />
           <div className="grid max-w-prose gap-10 lg:grid-cols-[1fr_1fr]">
-            <div>
-              <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink-3">
-                What I took from it
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {exp.lessons.map((l) => (
-                  <li key={l} className="text-[1rem] leading-relaxed text-ink-2">
-                    — {l}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="space-y-4">
+            {exp.lessons.length > 0 && (
+              <div>
+                <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                  What I took from it
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {exp.lessons.map((l) => (
+                    <li key={l} className="text-[1rem] leading-relaxed text-ink-2">
+                      — {l}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className={exp.lessons.length > 0 ? "space-y-4" : "grid gap-4 sm:grid-cols-2 lg:col-span-2"}>
               {(exp.gallery ?? []).map((g, i) => (
-                <Media key={i} src={g.src} alt={g.caption} caption={g.caption} pending={g.pending} aspect="aspect-[30/10]" />
+                <Media key={i} src={g.src} alt={g.caption} caption={g.caption} pending={g.pending} aspect={g.aspect ?? "aspect-[30/10]"} />
               ))}
             </div>
           </div>
@@ -117,7 +123,7 @@ export default function Experience() {
     <>
       <Seo
         title="Experience"
-        description="Professional, leadership and volunteer experience — including an international software engineering Internship in Japanese companyese company."
+        description="Professional, leadership and volunteer experience — including a remote internship with a Japanese software company."
         path="/experience"
       />
       <PageHeader
