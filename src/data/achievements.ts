@@ -19,13 +19,23 @@ export interface Achievement {
 export const achievements: Achievement[] = [
   {
     id: "japan-internship",
-    title: "Software Engineering Internship in Japanese company",
+    title: "Web Development Internship with a Japanese Company",
     category: "Professional",
-    date: "Recent",
-    org: "Internship in Japanese company",
+    date: "Apr - Jul 2026",
+    org: "NEXT MAKE Inc. (Osaka, Japan), remote",
     description:
-      "Selected for an international software-engineering Internship in Japanese companyese company, contributing to an enterprise Automobile Management System and learning production-grade engineering practices in a cross-cultural team.",
-    media: [{ src: "/achievements/japan.jpg", caption: "Internship in Japan" }],
+      "Completed 18 features, enhancements and bug fixes on a live Automobile Management System, learning production engineering practices in a cross-cultural team.",
+    media: [{ src: "/achievements/japan.jpg", caption: "Internship team" }],
+  },
+  {
+    id: "francotech-volunteer",
+    title: "FrancoTech 2026 — Protocol Volunteer",
+    category: "Volunteer",
+    date: "Nov 2026",
+    org: "FrancoTech 2026, alongside the 20th Francophonie Summit",
+    description:
+      "Volunteered in a protocol role at the international innovation fair held alongside the 20th Francophonie Summit in Phnom Penh, which opened with more than 200 exhibitors from 90 countries.",
+    media: [{ src: "/experience/francotech-protocol.jpg", caption: "FrancoTech 2026" }],
   },
   {
     id: "nextgen-leadership",
@@ -41,10 +51,10 @@ export const achievements: Achievement[] = [
     id: "domra-capstone",
     title: "Domra Tech — Trilingual Academic Lexicon",
     category: "Academic",
-    date: "2025",
+    date: "Aug 2025 - Apr 2026",
     org: "CADT",
     description:
-      "Backend developer on a trilingual (Khmer-English-French) technical lexicon built for the academic community, with authentication, contributions and moderation.",
+      "Backend and mobile developer on a trilingual (Khmer-English-French) technical lexicon built by and for the academic community.",
     media: [{ src: "/achievements/domra-capstone.png", caption: "Domra Tech" }],
   },
   {

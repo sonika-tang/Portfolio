@@ -10,7 +10,7 @@ export interface Project {
   slug: string;
   title: string;
   subtitle: string;
-  category: "Web" | "Mobile" | "Full-Stack" | "Research" | "Enterprise";
+  category: "Web" | "Mobile" | "Full-Stack" | "Data & ML" | "Research" | "Enterprise";
   role: string;
   period: string;
   status: ProjectStatus;
@@ -57,19 +57,19 @@ export const projects: Project[] = [
   {
     slug: "automobile-management-system",
     title: "Automobile Management System",
-    subtitle: "Enterprise management platform built during an Internship in Japanese company",
+    subtitle: "A live back-office system for a Japanese auto service shop",
     category: "Enterprise",
-    role: "Software Engineer Intern",
-    period: "3-month internship, Japan",
+    role: "Web Developer Intern (Remote)",
+    period: "Apr 2026 - Jul 2026",
     status: "internship",
     featured: true,
     weight: 1,
-    tech: ["TypeScript", "NestJS", "Prisma", "React Admin", "Material UI", "MySQL", "Git"],
+    tech: ["TypeScript", "NestJS", "Prisma", "MySQL", "React Admin", "Material UI", "Docker", "Vitest"],
     summary:
-      "An enterprise platform for managing automobile operations — vehicle records, data and daily workflows — where I shipped production features during a three-month engineering Internship in Japanese companyese company.",
-    indexNote: "Enterprise platform · Software Engineer Intern, Japan",
+      "Completed 18 features, enhancements and bug fixes on a live back-office system for a Japanese auto service shop, during a three-month remote internship at NEXT MAKE Inc. (Osaka, Japan).",
+    indexNote: "Enterprise platform · Intern, NEXT MAKE Inc.",
     impact:
-      "Shipped production features into a live business system and became productive in an unfamiliar TypeScript stack within three months.",
+      "Built multi-day scheduling, schedule-overlap warnings and search and filter features across the API and UI, and introduced frontend unit testing.",
     research:
       "Inside an established team, the research is the codebase. Before writing anything I read existing modules to understand how vehicle records were structured, how the NestJS services were organised, and what the team's review standards actually were. Understanding the conventions was the real specification — more useful than any document.",
     design:
@@ -91,9 +91,9 @@ export const projects: Project[] = [
     implementation:
       "Features were built end-to-end in TypeScript: NestJS services and controllers on the server, Prisma for data modelling and queries, and React Admin with Material UI on the client. Every change went through code review, and the emphasis throughout was maintainability — clear naming, narrow changes, and integrity enforced at the data layer.",
     results:
-      "Delivered production features that shipped into a live business system, and became productive in a previously unfamiliar stack within the placement. By the end I was passing code review consistently — the clearest signal that I could contribute on a real team, not just in coursework.",
+      "All 18 assigned tasks were completed: features, enhancements and bug fixes spanning the React Admin frontend and the NestJS backend, each reviewed before it was merged.",
     overview:
-      "During a three-month Internship in Japanese company I contributed to an Automobile Management System — an enterprise platform used to organise vehicle data, records and operational workflows for a real business. This was my first experience of professional software engineering: an unfamiliar TypeScript stack, senior engineers reviewing every change, and features that had to meet production expectations rather than a marking rubric.",
+      "During a three-month remote internship at NEXT MAKE Inc., a software company in Osaka, I worked on an Automobile Management System: the back-office application a Japanese auto service shop uses to manage customers, vehicles, service jobs and staff. The system was already in production. My work was to improve its usability, add features the client asked for and fix bugs, in a TypeScript stack that was new to me.",
     problem:
       "Automobile operations depend on records that are easy to scatter across spreadsheets, paper and disconnected tools. Staff needed one reliable system to manage vehicles, records and daily operations accurately — and, critically, it had to fit the way the team already worked rather than forcing a new process on them.",
     solution:
@@ -107,11 +107,12 @@ export const projects: Project[] = [
       "Delivered through Git-based version control and code review",
     ],
     contribution: [
-      "Built and shipped production features end-to-end under senior-engineer mentorship",
-      "Wrote NestJS services and controllers in TypeScript",
-      "Modelled and queried data through Prisma against the relational schema",
-      "Implemented admin screens with React Admin and Material UI",
-      "Participated in code review and iterated on professional feedback",
+      "Built multi-day project scheduling end to end: Prisma migration, API changes and timeline rendering",
+      "Added schedule-overlap warnings that update while staff enter times",
+      "Added a \"Car Received\" project status with its own step and colour",
+      "Built list filters for staff, colour, memo and vehicle, and fixed vehicle and licence-plate search",
+      "Unified date formatting in Japan Standard Time and fixed multi-day timeline dragging",
+      "Set up Vitest and wrote the first frontend unit tests",
     ],
     challenges: [
       "Learning NestJS, Prisma and React Admin from scratch inside a live codebase",
@@ -133,54 +134,49 @@ export const projects: Project[] = [
     gallery: [
       { src: "/projects/automobile-management-system/cover.png", caption: "System overview" },
       { src: "/projects/automobile-management-system/dashboard.png", caption: "Dashboard" },
-      { src: "/projects/automobile-management-system/team.png", caption: "Team & workplace, Japan" },
     ],
     timeline: [
-      { date: "Onboarding", title: "Team & tooling", detail: "Set up the environment and learned the team's workflow." },
-      { date: "Build", title: "Feature delivery", detail: "Shipped features under mentorship with code review." },
-      { date: "Wrap-up", title: "Handover", detail: "Documented work and presented outcomes." },
+      { date: "Apr 2026", title: "Team & tooling", detail: "Set up the environment and learned the team's workflow." },
+      { date: "May 2026", title: "Feature delivery", detail: "Delivered UI enhancements, filters, vehicle information and multi-day scheduling." },
+      { date: "Jul 2026", title: "Testing & wrap-up", detail: "Set up Vitest, finished follow-up tasks and presented the internship." },
     ],
   },
   {
     slug: "domra-tech",
-    title: "Domra Tech",
+    title: "Domra Tech — Web",
     subtitle: "A trilingual (Khmer · English · French) technical lexicon for Cambodia",
     category: "Full-Stack",
     role: "Backend Developer",
-    period: "Jul 2025 - Dec 2025",
+    period: "Aug 2025 - Apr 2026",
     status: "academic",
     featured: true,
-    weight: 3,
-    tech: ["React", "Express.js", "MySQL", "Sequelize", "JWT", "Tailwind CSS", "Swagger"],
+    weight: 5,
+    tech: ["Node.js", "Express.js", "MySQL", "Sequelize", "Swagger", "Docker"],
     summary:
-      "Named after the Khmer word Domra (តម្រា), Domra Tech is a bilingual-to-trilingual technical lexicon bridging English, French and Khmer terminology across Computer Science, AI and emerging technologies.",
+      "A trilingual (Khmer–English–French) technical dictionary for the academic community. I developed and documented the correction-request API, integrated the team's branches and deployed the backend.",
     indexNote: "Trilingual lexicon · Backend Developer",
     impact:
-      "A working trilingual lexicon with authentication, contributions and moderation — plus an API the whole team could build against without guesswork.",
+      "A working trilingual lexicon with contributions and moderation, plus an API documented in Swagger so the frontend team could build against it.",
     decisions: [
       {
-        choice: "Design the API contract and schema before any endpoint",
-        why: "Four people needed to work in parallel. Agreeing the data model and contract up front meant the frontend team could build against a known shape instead of waiting on me.",
-      },
-      {
-        choice: "Document everything in Swagger",
-        why: "An API is only as good as its legibility to the people consuming it. Swagger made the contract testable and self-explanatory, which removed most integration back-and-forth.",
+        choice: "Document endpoints in Swagger",
+        why: "An API is only as good as its legibility to the people consuming it. Swagger made the contract testable and self-explanatory, which reduced integration back-and-forth.",
       },
       {
         choice: "Model moderation explicitly, not as an afterthought",
-        why: "Community contributions without a review path become a liability fast. Building the contribution and moderation states into the schema kept the lexicon trustworthy.",
+        why: "Community contributions without a review path become a liability fast. Corrections go through explicit request states before they change a term.",
       },
     ],
     research:
       "Khmer-speaking learners lack trustworthy technical vocabulary in their own language. The hard question wasn't the UI — it was the data model: how to represent a term across three languages, with categories, contributions and moderation, in a way the frontend team could build against with confidence.",
     design:
-      "As backend developer I designed the API contract and schema first, so the whole team could work in parallel. Authentication, contribution and moderation flows were modelled explicitly rather than improvised.",
+      "Contribution and moderation flows were modelled explicitly rather than improvised, so a suggested correction is always reviewed before it reaches the lexicon.",
     implementation:
-      "A RESTful Express.js API with JWT auth and bcrypt hashing, over a MySQL schema accessed through Sequelize. Every endpoint is documented and testable via Swagger so the contract is legible to the whole team.",
+      "A RESTful Express.js API over a MySQL schema accessed through Sequelize. My part centred on the correction-request endpoints, with pagination and Swagger documentation, then on merging the team's branches and deploying the backend.",
     results:
       "A working trilingual lexicon with authentication, favourites, contributions, moderation and an admin dashboard — and, just as importantly, an API other developers could consume without guesswork.",
     overview:
-      "Domra Tech is a community-driven technical dictionary that makes computing and AI vocabulary accessible to Khmer speakers. It harmonises modern technology with Khmer linguistic heritage — empowering learners, educators and professionals with reliable, localised terminology. As backend developer I focused on the API, authentication, and the data model that powers search, contributions and moderation.",
+      "Domra Tech is a community-driven technical dictionary that makes computing and AI vocabulary accessible to Khmer speakers. It harmonises modern technology with Khmer linguistic heritage — empowering learners, educators and professionals with reliable, localised terminology. As a backend developer I focused on the correction-request API, integration and deployment.",
     problem:
       "Khmer-speaking learners and professionals lack accessible, trustworthy technical vocabulary in their own language, which creates a barrier to digital literacy and inclusion in Cambodia.",
     solution:
@@ -196,21 +192,21 @@ export const projects: Project[] = [
       "Swagger-documented REST API",
     ],
     contribution: [
-      "Built the RESTful backend with Express.js",
-      "Implemented JWT authentication and bcrypt password hashing",
-      "Designed the MySQL schema and Sequelize models",
-      "Documented and tested the API with Swagger",
-      "Coordinated with the frontend team on contracts and data flow",
+      "Developed the correction-request API for community contributions",
+      "Added pagination and Swagger documentation to the endpoints",
+      "Integrated frontend and backend branches from across the team",
+      "Redesigned the forgot-password and reset-password pages",
+      "Containerised and deployed the backend",
     ],
     challenges: [
-      "Modelling trilingual term relationships cleanly in a relational schema",
+      "Integrating parallel frontend and backend branches into one working build",
       "Designing a moderation flow for community contributions",
       "Keeping the API well-documented for a multi-person team",
     ],
     lessons: [
       "Designing an API other developers can consume with confidence",
-      "Auth, hashing and validation are non-negotiable foundations",
-      "Clear schema design pays off across the whole project",
+      "Frequent integration is cheaper than one large merge",
+      "Deployment surfaces problems that never appear locally",
     ],
     architecture:
       "React (Vite + Tailwind) client · Express.js REST API · JWT auth · MySQL via Sequelize ORM. API testing and docs with Swagger.",
@@ -227,41 +223,42 @@ export const projects: Project[] = [
       { src: "/projects/domra-tech/swagger.png", caption: "Swagger API docs" },
     ],
     timeline: [
-      { date: "Jul 2025", title: "API & schema", detail: "Designed the MySQL model and Express endpoints." },
-      { date: "Sep 2025", title: "Auth & contributions", detail: "JWT auth and the contribution/moderation flow." },
-      { date: "Dec 2025", title: "Polish & docs", detail: "Swagger documentation and integration." },
+      { date: "Aug 2025", title: "Correction requests", detail: "Correction-request API, pagination and Swagger docs." },
+      { date: "Sep 2025", title: "Integration", detail: "Merged frontend, admin and backend branches into one build." },
+      { date: "Dec 2025", title: "Password flows", detail: "Redesigned the forgot-password and reset-password pages." },
+      { date: "Mar - Apr 2026", title: "Deployment", detail: "Hosted the backend and prepared it for the mobile app." },
     ],
   },
   {
     slug: "domra-tech-app",
     title: "Domra Tech — Mobile App",
-    subtitle: "Offline-first Flutter app bringing the Khmer tech lexicon to mobile",
+    subtitle: "A Flutter app bringing the Khmer tech lexicon to mobile, with an offline mode",
     category: "Mobile",
     role: "Mobile Developer",
     period: "Dec 2025 - Apr 2026",
     status: "academic",
     featured: true,
     weight: 4,
-    tech: ["Flutter", "Dart", "Provider", "SQLite", "Firebase", "GoRouter", "Bakong KHQR", "AWS"],
+    tech: ["Flutter", "Dart", "Provider", "GoRouter", "SQLite", "Firebase", "REST API"],
     summary:
-      "The Capstone II mobile companion to Domra Tech — an offline-first Flutter app with real-time search, speech-to-text, Khmer localisation and native Bakong KHQR payments.",
-    indexNote: "Offline-first mobile · Capstone II · Mobile Developer",
+      "A Khmer technical dictionary app built by a team of four. I built its navigation, profile, favourites and word-contribution features, and its offline mode.",
+    indexNote: "Mobile · Capstone II · Mobile Developer",
     impact:
-      "An offline-first app with voice search, Khmer localisation and working Bakong KHQR fintech integration.",
+      "Dictionary access without a connection, backed by a SQLite cache and connectivity detection.",
     research:
-      "Connectivity in Cambodia is inconsistent, so a network-dependent app would fail many of the people it's meant to serve. That single constraint drove the whole architecture toward offline-first.",
+      "Connectivity in Cambodia is inconsistent, so a network-dependent app would fail many of the people it's meant to serve. That constraint is why the app needed an offline mode.",
     implementation:
-      "Provider for reactive state, GoRouter for navigation, SQLite for offline caching with Firebase-backed sync, plus speech-to-text and native Bakong KHQR generation. Status payloads use strict ENUM validation to protect data integrity.",
+      "Provider for reactive state and GoRouter for navigation. Words from the API are cached in SQLite and served from the cache when the device is offline. Teammates integrated speech-to-text search and Bakong KHQR payments.",
     results:
-      "A reliable offline-first app with voice search, Khmer localisation and working fintech integration — demonstrating both academic rigour and production readiness.",
+      "A working Capstone II app with search, community contributions, Khmer localisation and an offline mode.",
     overview:
-      "Domra-Tech (mobile) is a community-driven technology resource built with Flutter, giving users seamless access to tech terminology, real-time search and the ability to contribute new terms or corrections. Built offline-first for reliability across varying network conditions, it features deep Khmer localisation and integrates the Cambodian Bakong KHQR payment standard — bridging academic rigour with real fintech readiness.",
+      "Domra Tech Mobile brings the trilingual lexicon to phones: users can search technology terms, save favourites, and contribute new words or corrections. It has full Khmer localisation and, as a team project, integrates voice search and the Cambodian Bakong KHQR payment standard.",
     problem:
       "Khmer speakers lack accessible, localised tech resources on mobile, and connectivity is inconsistent — so a network-dependent app would fail many of the people it's meant to serve.",
     solution:
-      "An offline-first architecture with SQLite caching and Firebase-backed sync. Provider drives reactive state, GoRouter handles navigation and deep links, speech-to-text powers voice search, and Bakong KHQR enables local micro-transactions for premium features.",
+      "A Flutter app with Provider for state, GoRouter for navigation and a SQLite cache for reading words offline. Firebase handles sign-in and image storage, and the app consumes the Domra Tech REST API.",
     features: [
-      "Offline-first: SQLite caching for read access without a connection",
+      "Offline mode: SQLite caching for read access without a connection",
       "Real-time search with 500ms debounced throttling",
       "Speech-to-text voice search for accessibility",
       "Full Khmer localisation with NotoSansKhmer typography",
@@ -270,23 +267,24 @@ export const projects: Project[] = [
       "Firebase authentication and cloud image storage",
     ],
     contribution: [
-      "Built the Flutter app with Provider state management",
-      "Implemented offline-first sync between SQLite and Firebase",
-      "Integrated Bakong KHQR payments and speech-to-text",
-      "Implemented Khmer localisation and the contribution workflow",
+      "Implemented route navigation with GoRouter",
+      "Built the profile, favourites and word-contribution screens",
+      "Implemented offline mode with SQLite caching and connectivity detection",
+      "Built word-request and correction-request forms with image upload",
+      "Integrated teammates' feature branches",
     ],
     challenges: [
-      "Designing reliable offline-to-online synchronisation",
-      "Enforcing data integrity with ENUM-based status validation",
+      "Deciding what to cache, and when cached words are too old to show",
+      "Merging screens and routes from four people working in parallel",
       "Handling Khmer typography and localisation correctly",
     ],
     lessons: [
-      "Offline-first changes how you think about state and sync",
-      "Fintech integration demands strict data-integrity discipline",
+      "Supporting offline use changes how you think about state",
+      "One shared routing structure keeps a growing app navigable",
       "Accessibility features (voice, language) widen real-world reach",
     ],
     architecture:
-      "Flutter presentation layer (Provider + GoRouter) · SQLite offline cache · Firebase auth & storage · AWS-hosted backend APIs · Bakong KHQR + Speech-to-Text integrations.",
+      "Flutter presentation layer (Provider + GoRouter) · SQLite word cache · Firebase auth and storage · Domra Tech REST API.",
     links: [{ label: "GitHub", href: "https://github.com/sonika-tang/Domra-Tech-App", kind: "github" }],
     gallery: [
       { src: "/projects/domra-tech-app/cover.png", caption: "Search screen" },
@@ -296,6 +294,200 @@ export const projects: Project[] = [
   },
   
   {
+    slug: "khmer-news-search-engine",
+    title: "Khmer News Search Engine",
+    subtitle: "Searching Khmer news, a language written without spaces between words",
+    category: "Data & ML",
+    role: "NLP & Data Pipeline Developer",
+    period: "Nov 2026 - Present",
+    status: "academic",
+    featured: true,
+    weight: 2,
+    tech: ["Python", "khmer-nltk", "BeautifulSoup", "Pandas", "Pytest", "GitHub Actions"],
+    summary:
+      "A search engine over a crawled corpus of 3,726 Khmer news articles, built by a team of four. I designed the project architecture, shared web crawler and CI, and built the Khmer word-segmentation and stop-word pipeline.",
+    indexNote: "NLP & data pipeline · In progress",
+    impact:
+      "A reusable text pipeline that segments 1.43M Khmer tokens and reduces them to 898K (-37%) after stop-word removal.",
+    research:
+      "Khmer is written without spaces between words, so simple keyword matching works poorly, and many Cambodian news sites have limited search. The project asks how word segmentation affects retrieval quality, and how ranking models compare on the same Khmer queries.",
+    decisions: [
+      {
+        choice: "One shared crawler, four site adapters",
+        why: "Each member collects a different news site. Putting fetching, politeness rules and output in one core meant each person only wrote the settings for their own site.",
+      },
+      {
+        choice: "Validate every article against one schema",
+        why: "Four crawlers writing slightly different data would break everything downstream. A shared 11-field schema catches problems at collection time.",
+      },
+      {
+        choice: "Keep tokens with and without stop words",
+        why: "Both versions are stored so the effect of stop-word removal can be measured instead of assumed.",
+      },
+    ],
+    implementation:
+      "A Python pipeline from crawling to tokenized corpus: BeautifulSoup crawlers that respect robots.txt, JSON Lines output checked against a schema, khmer-nltk word segmentation with Khmer and English stop-word lists, and a report script that regenerates corpus statistics and charts. Tests and formatting checks run in GitHub Actions on pull requests.",
+    results:
+      "The corpus is collected, cleaned and tokenized: 3,726 articles from four news sites. Indexing, ranking and evaluation are the next stages and are in progress.",
+    overview:
+      "Khmer-speaking readers, students and researchers often need to find news about a topic, but Khmer text is hard to search. This Information Retrieval course project builds a search engine over a Khmer news corpus and compares how tokenization and ranking models affect search quality.",
+    problem:
+      "Without spaces to mark word boundaries, a search engine cannot tell where one Khmer word ends and the next begins. Before anything can be ranked, the text has to be collected, cleaned and segmented consistently.",
+    solution:
+      "A shared crawler collects articles from four public news sites into one schema. The text is normalised, segmented into words with khmer-nltk and filtered with stop-word lists, producing a tokenized corpus for indexing and retrieval experiments.",
+    features: [
+      "Shared crawler core with per-site adapters",
+      "Respects robots.txt and limits request rate",
+      "Schema-validated JSON Lines dataset",
+      "Khmer word segmentation with khmer-nltk",
+      "Khmer and English stop-word removal",
+      "Reproducible corpus statistics and charts",
+    ],
+    contribution: [
+      "Designed the project architecture, article schema and shared crawler core",
+      "Set up continuous integration for tests and formatting",
+      "Collected 950 articles from Kampuchea Thmey",
+      "Built the tokenization and stop-word pipeline, with tests",
+      "Produced the tokenized-corpus analysis and charts",
+    ],
+    challenges: [
+      "Segmenting a language that has no spaces between words",
+      "Keeping data consistent across four different news sites",
+      "Curating a Khmer stop-word list with few existing resources",
+    ],
+    lessons: [
+      "Data quality decides what every later stage can achieve",
+      "Agreeing on a schema early lets a team collect data in parallel",
+      "Measuring each preprocessing step beats assuming it helps",
+    ],
+    architecture:
+      "Crawler (shared core + site adapters) · schema validation · normalisation · khmer-nltk tokenization · corpus statistics. Planned next: inverted index, ranking models and evaluation.",
+    links: [],
+    gallery: [
+      { src: "/projects/khmer-news-search-engine/cover.png", caption: "Effect of stop-word removal" },
+      { src: "/projects/khmer-news-search-engine/article-length.png", caption: "Article length by source" },
+      { src: "/projects/khmer-news-search-engine/term-frequency.png", caption: "Term frequency by rank" },
+    ],
+  },
+  {
+    slug: "alternative-credit-scoring",
+    title: "Alternative Credit Scoring",
+    subtitle: "Predicting loan default risk for borrowers in Cambodia",
+    category: "Data & ML",
+    role: "Machine Learning Developer",
+    period: "Mar 2026 - Apr 2026",
+    status: "academic",
+    featured: true,
+    weight: 3,
+    tech: ["Python", "scikit-learn", "Pandas", "Gradio", "Jupyter Notebook"],
+    summary:
+      "A loan-default prediction project built by a team of six for a data science course. I trained and evaluated Decision Tree and Random Forest models on 31,650 loan records.",
+    indexNote: "Machine learning · Classification",
+    impact:
+      "Random Forest performed best, with 92.2% accuracy and a 0.80 F1-score, and powers an interactive Gradio demo.",
+    research:
+      "Many people in Cambodia work in the informal sector and have little formal credit history. The team adapted a public credit-risk dataset with features meant to reflect that context, such as land-title type and interest burden.",
+    implementation:
+      "Cleaned and engineered features feed scikit-learn classifiers trained on an 80/20 split. Models are compared on accuracy, precision, recall and F1, inspected through confusion matrices and feature importance, then saved for the Gradio demo.",
+    results:
+      "Random Forest reached 92.2% accuracy, 93.5% precision, 70.3% recall and 0.80 F1, ahead of Decision Tree (0.73 F1) and Logistic Regression (0.47 F1). Recall is the main limit: about 30% of actual defaults in the test set were missed.",
+    overview:
+      "This project explores whether machine learning can estimate loan default risk using information beyond a traditional credit history. It covers the full workflow: exploration, cleaning, feature engineering, model training, evaluation and an interactive demo.",
+    problem:
+      "Borrowers without a formal credit history are hard to assess, so they are often refused or offered poor terms. Lenders need a way to estimate risk from other information.",
+    solution:
+      "Three classifiers trained on a public credit-risk dataset with localised features, compared on the same test set. The strongest model is exposed through a simple Gradio form.",
+    features: [
+      "Exploratory analysis and data cleaning",
+      "Localised and engineered features",
+      "Logistic Regression, Decision Tree and Random Forest",
+      "Comparison on accuracy, precision, recall and F1",
+      "Interactive Gradio prediction demo",
+    ],
+    contribution: [
+      "Trained and evaluated the Decision Tree and Random Forest models",
+      "Analysed feature importance and confusion matrices",
+      "Revised the cleaning and feature notebooks to retain loan-grade information",
+      "Refined the Gradio prediction demo",
+    ],
+    challenges: [
+      "Judging models on an imbalanced target, where accuracy alone is misleading",
+      "Adapting a public dataset to a Cambodian context",
+      "Keeping notebooks from six people consistent",
+    ],
+    lessons: [
+      "High accuracy can hide weak recall on the cases that matter most",
+      "Feature choices shape results as much as the choice of model",
+      "A small demo makes a model far easier to discuss",
+    ],
+    architecture:
+      "Jupyter notebooks for exploration, features and modelling · scikit-learn models saved with joblib · Gradio interface for prediction.",
+    links: [
+      { label: "GitHub", href: "https://github.com/Gechtyoeng/DATA-SCIENCE-CREDIT-SCORING", kind: "github" },
+    ],
+    gallery: [
+      { src: "/projects/alternative-credit-scoring/cover.png", caption: "Model performance comparison" },
+      { src: "/projects/alternative-credit-scoring/confusion-matrices.png", caption: "Decision Tree and Random Forest confusion matrices" },
+    ],
+  },
+  {
+    slug: "bromoul",
+    title: "Bromoul",
+    subtitle: "A Khmer-first marketplace prototype connecting farmers and buyers",
+    category: "Web",
+    role: "Frontend Developer (solo)",
+    period: "Jan 2026 - Jun 2026",
+    status: "academic",
+    featured: true,
+    weight: 6,
+    tech: ["React", "Chart.js", "Node.js", "Express.js", "Telegram Bot API"],
+    summary:
+      "A Khmer-first marketplace prototype that I built and deployed on my own, connecting farmers and buyers directly, with analytics, messaging and a Telegram bot.",
+    indexNote: "Marketplace prototype · Solo project",
+    impact:
+      "A deployed prototype designed in Khmer from the first screen, with separate flows for farmers and buyers.",
+    design:
+      "The app starts by asking who you are. Farmers and buyers have different goals, so each role gets its own flow, written in Khmer rather than translated from an English interface.",
+    implementation:
+      "A React single-page app with Chart.js for supply and demand analytics. Prototype data is kept in the browser's local storage, and a small Express service runs the Telegram bot.",
+    results:
+      "A working prototype, redesigned in June 2026 after feedback, and deployed on Vercel.",
+    overview:
+      "Bromoul lets farmers list crops and buyers search, message and place orders, all in Khmer. It is a front-end prototype for testing the idea and the flows before investing in a full backend.",
+    problem:
+      "Farmers and buyers often depend on middlemen to find each other, and most marketplace tools are not designed for Khmer-speaking users.",
+    solution:
+      "A Khmer-first web app where farmers list supply, buyers post demand, and both can message and follow an order through its delivery steps.",
+    features: [
+      "Separate farmer and buyer flows",
+      "Marketplace listings with search and filters",
+      "Cart, mock checkout and delivery tracking",
+      "Messaging with role-based quick replies",
+      "Supply and demand analytics",
+      "Telegram bot",
+    ],
+    contribution: [
+      "Designed and built the whole React interface",
+      "Built the analytics, messaging and order flows",
+      "Built the Express service and Telegram bot",
+      "Deployed the app and iterated on feedback",
+    ],
+    challenges: [
+      "Designing for two roles without duplicating every screen",
+      "Making Khmer text comfortable to read in dense layouts",
+    ],
+    lessons: [
+      "Designing in the user's language changes the layout, not only the words",
+      "A prototype earns feedback sooner than a finished backend",
+    ],
+    architecture:
+      "React (Vite) client with local-storage data · Chart.js analytics · Express service for the Telegram bot.",
+    links: [
+      { label: "Live Demo", href: "https://bromoul.vercel.app", kind: "demo" },
+    ],
+    gallery: [{ src: "/projects/bromoul/cover.png", caption: "Choosing a role: farmer or buyer" }],
+  },
+  {
     slug: "blood-donation-system",
     title: "Blood Donation Management System",
     subtitle: "Full-stack platform for blood donations, requests and inventory",
@@ -303,8 +495,8 @@ export const projects: Project[] = [
     role: "Frontend Developer",
     period: "2025",
     status: "academic",
-    featured: true,
-    weight: 5,
+    featured: false,
+    weight: 9,
     tech: ["React", "Vite", "Node.js", "Express", "Sequelize", "PostgreSQL", "JWT"],
     summary:
       "A full-stack web application that streamlines blood-bank operations — appointment scheduling, real-time availability, donor dashboards, inventory management and role-based access.",
@@ -370,8 +562,8 @@ export const projects: Project[] = [
     period: "Dec 2025 - Jan 2026",
     status: "academic",
     featured: true,
-    weight: 6,
-    tech: ["Flutter", "Dart", "SQLite", "Shared Preferences", "Figma"],
+    weight: 7,
+    tech: ["Flutter", "Dart", "Shared Preferences", "Figma"],
     summary:
       "A 100% offline Flutter app that helps students and young adults notice micro-risks — skipping meals, sleeping late, forgetting a helmet — before they accumulate into real problems.",
     indexNote: "Offline mobile · Mobile Developer",
@@ -403,7 +595,7 @@ export const projects: Project[] = [
       "Designed the UI/UX in Figma and built it in Flutter",
       "Implemented the layered architecture (UI · Logic · Data)",
       "Built the risk-evaluation decision logic",
-      "Handled local persistence with SQLite / Shared Preferences",
+      "Handled local persistence with Shared Preferences",
     ],
     challenges: [
       "Meeting strict offline & stateful-widgets-only constraints",
@@ -416,10 +608,10 @@ export const projects: Project[] = [
       "A clean layered structure keeps even a small app maintainable",
     ],
     architecture:
-      "Layered Flutter architecture — UI layer (screens & reusable widgets), Logic layer (risk-evaluation rules), Data layer (SQLite / Shared Preferences). State via Stateful Widgets only.",
+      "Layered Flutter architecture — UI layer (screens & reusable widgets), Logic layer (risk-evaluation rules), Data layer (Shared Preferences). State via Stateful Widgets only.",
     links: [{ label: "GitHub", href: "https://github.com/sonika-tang/everyday_risk_analyzer", kind: "github" }],
     gallery: [
-      { src: "/projects/everyday-risk-analyzer/cover.png", caption: "Daily risk dashboard" },
+      { src: "/projects/everyday-risk-analyzer/screen-flow.png", caption: "Screen flow" },
       { src: "/projects/everyday-risk-analyzer/add-risk.png", caption: "Add risk event" },
       { src: "/projects/everyday-risk-analyzer/history.png", caption: "History & analysis" },
     ],
@@ -433,7 +625,7 @@ export const projects: Project[] = [
     period: "2025",
     status: "research",
     featured: false,
-    weight: 7,
+    weight: 10,
     tech: [],
     summary:
       "Applied research investigating face-recognition methods and their practical trade-offs — accuracy, data handling and real-world constraints.",
@@ -477,10 +669,10 @@ export const projects: Project[] = [
     period: "2025",
     status: "academic",
     featured: false,
-    weight: 8,
+    weight: 11,
     tech: [],
     summary:
-      "GreenLink is a sustainability-oriented project connecting people around greener, more responsible everyday choices. (Add full details, tech stack and links.)",
+      "GreenLink is a sustainability-oriented project connecting people around greener, more responsible everyday choices.",
     indexNote: "Sustainability · Developer · details to add",
     overview:
       "GreenLink is a project focused on sustainability and community impact. Full write-up, screenshots and links to be added — this page is scaffolded so the story is ready to complete.",
@@ -504,7 +696,7 @@ export const projects: Project[] = [
     period: "Apr 2026",
     status: "academic",
     featured: false,
-    weight: 9,
+    weight: 8,
     tech: ["Flutter", "Dart", "Provider", "Firebase", "MVVM"],
     summary:
       "A Flutter bike-rental app with an interactive station map, live availability, bookings and subscription management — built on a clean MVVM architecture.",

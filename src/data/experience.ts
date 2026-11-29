@@ -15,25 +15,25 @@ export interface Experience {
   achievements: string[];
   tech: string[];
   lessons: string[];
-  gallery?: { src: string; caption: string; pending?: boolean }[];
+  gallery?: { src: string; caption: string; pending?: boolean; aspect?: string }[];
 }
 
 export const experiences: Experience[] = [
   {
     id: "japan-internship",
-    role: "Software Engineer Intern",
-    company: "Internship in Japanese company",
-    location: "Japan",
-    period: "3 months",
+    role: "Web Developer Intern (Remote)",
+    company: "NEXT MAKE Inc.",
+    location: "Osaka, Japan (remote)",
+    period: "Apr - Jul 2026",
     type: "internship",
     summary:
-      "Selected for a three-month engineering Internship in Japanese companyese company, contributing production features to an enterprise Automobile Management System within an international team.",
+      "Completed 18 features, enhancements and bug fixes on a live system for a Japanese auto service shop, including multi-day scheduling, schedule-overlap warnings and frontend unit testing.",
     overview:
-      "This was the point where I stopped being a student who codes and started being an engineer who ships. For three months in Japanese company I worked inside a real engineering team on an Automobile Management System — a live business platform, not a class project.",
+      "This was the point where I stopped being a student who codes and started being an engineer who ships. For three months I worked remotely with NEXT MAKE Inc., a software company in Osaka, on an Automobile Management System — a live business platform, not a class project.",
     responsibilities: [
-      "Built and shipped production features for an enterprise automobile management platform",
+      "Built multi-day scheduling, schedule-overlap warnings and list filters",
       "Worked in TypeScript across a NestJS API and a React Admin frontend",
-      "Queried data through Prisma against a relational schema",
+      "Changed the database schema through Prisma migrations and fixed search and timeline bugs",
       "Collaborated daily within an international, cross-cultural engineering team",
     ],
     challenges: [
@@ -54,23 +54,23 @@ export const experiences: Experience[] = [
       },
     ],
     results: [
-      "Delivered production features that shipped into a live business system",
+      "Completed 18 features, enhancements and bug fixes on a live business system",
+      "Introduced frontend unit testing with Vitest",
       "Became productive in a previously unfamiliar TypeScript stack within the internship",
-      "Returned with a professional engineering standard I now apply to every project",
     ],
     achievements: [
       "Contributed production-grade features to a real enterprise platform",
       "Learned NestJS, Prisma, React Admin and Material UI on the job",
       "Adapted quickly to a Japanese professional engineering environment",
     ],
-    tech: ["TypeScript", "NestJS", "Prisma", "React Admin", "Material UI", "MySQL", "Git"],
+    tech: ["TypeScript", "NestJS", "Prisma", "MySQL", "React Admin", "Material UI", "Docker", "Vitest"],
     lessons: [
       "How real engineering teams plan, review and ship software",
       "Read the codebase before writing code",
       "Clear communication matters",
     ],
     gallery: [
-      { src: "/experience/japan-1.jpg", caption: "Internship in Japan" }
+      { src: "/experience/japan-1.jpg", caption: "With the internship team" }
     ],
   },
   {
@@ -117,6 +117,28 @@ export const experiences: Experience[] = [
       "Clear structure and explicit ownership keep a team moving",
     ],
     gallery: [{ src: "/experience/nextgen.jpg", caption: "Next Gen Engagement Program" }],
+  },
+  {
+    id: "francotech-2026",
+    role: "Volunteer — Protocol",
+    company: "FrancoTech 2026",
+    location: "Phnom Penh, Cambodia",
+    period: "Nov 2026",
+    type: "volunteer",
+    summary:
+      "Volunteered in a protocol role at FrancoTech 2026, the innovation fair held alongside the 20th Francophonie Summit in Phnom Penh.",
+    overview:
+      "FrancoTech 2026 was the innovation fair held alongside the 20th Francophonie Summit, from 14 to 16 November 2026 at the Koh Pich Convention and Exhibition Centre in Phnom Penh. Under the theme \"One Francophone Community, One Digital Future\", it opened with more than 200 exhibitors from 90 countries. I volunteered in a protocol role.",
+    responsibilities: ["Served in a protocol role at an international innovation event"],
+    challenges: [],
+    results: [],
+    achievements: ["Volunteered at an international event held alongside the 20th Francophonie Summit"],
+    tech: ["Protocol", "International Events"],
+    lessons: [],
+    gallery: [
+      { src: "/experience/francotech-protocol.jpg", caption: "At FrancoTech 2026, Phnom Penh", aspect: "aspect-[4/3]" },
+      { src: "/experience/francotech-group.jpg", caption: "FrancoTech 2026 closing ceremony, 16 November 2026", aspect: "aspect-[4/3]" },
+    ],
   },
   {
     id: "dgf-2025",

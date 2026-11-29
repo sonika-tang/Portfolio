@@ -90,10 +90,23 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
+    category: "Machine Learning & Data",
+    skills: [
+      { name: "Python", level: 60 },
+      { name: "scikit-learn", level: 60 },
+      { name: "Pandas", level: 60 },
+      { name: "Jupyter Notebook", level: 60 },
+      { name: "Khmer NLP (khmer-nltk)", level: 60 },
+      { name: "Web Scraping (BeautifulSoup)", level: 60 },
+      { name: "Gradio", level: 60 },
+    ],
+  },
+  {
     category: "Frontend",
     skills: [
       { name: "React", level: 88 },
       { name: "TypeScript", level: 84 },
+      { name: "JavaScript", level: 60 },
       { name: "Next.js", level: 76 },
       { name: "React Admin", level: 78 },
       { name: "Material UI", level: 78 },
@@ -116,6 +129,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Flutter & Dart", level: 82 },
       { name: "Provider / State Mgmt", level: 76 },
+      { name: "GoRouter", level: 76 },
       { name: "Firebase", level: 74 },
     ],
   },
@@ -128,9 +142,13 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    category: "Tools & Cloud",
+    category: "Testing, Tools & Cloud",
     skills: [
       { name: "Git & GitHub", level: 88 },
+      { name: "Docker", level: 60 },
+      { name: "GitHub Actions", level: 60 },
+      { name: "Pytest & Vitest", level: 60 },
+      { name: "AWS", level: 60 },
       { name: "Vercel / Render", level: 80 },
       { name: "Figma", level: 82 },
       { name: "Swagger / Postman", level: 76 },
@@ -247,12 +265,6 @@ export const education = [
     period: "2024 - Present",
     detail: "Studying Japanese and IT — preparing to work in Japan's technology industry.",
   },
-  {
-    school: "American Intercon School (AIS)",
-    degree: "High School",
-    period: "2017 - 2023",
-    detail: "Completed secondary education with a strong English foundation.",
-  },
 ];
 
 export const references = [
@@ -261,11 +273,5 @@ export const references = [
     role: "Lecturer - Researcher at CADT",
     phone: "(+855) 17 432 976",
     email: "sokchovy.monirath@cadt.edu.kh",
-  },
-  {
-    name: "Mr. Thear Sophal",
-    role: "Lecturer - Researcher at CADT / UHS",
-    phone: "(+855) 81 591 594",
-    email: "sophal.thear@cadt.edu.kh",
   },
 ];

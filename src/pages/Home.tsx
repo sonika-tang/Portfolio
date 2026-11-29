@@ -179,7 +179,7 @@ export default function Home() {
                 <span className="label">Selected work</span>
               </div>
               <h2 className="mt-4 max-w-xl text-title font-semibold tracking-tight text-balance">
-                Three projects that show how I think.
+                Software and machine learning projects that show how I think.
               </h2>
             </div>
             <Link to="/projects" className="a-underline text-[0.95rem] text-ink">
@@ -189,7 +189,7 @@ export default function Home() {
         </Reveal>
 
         <div className="mt-16">
-          <FeaturedWork projects={featuredProjects.slice(0, 3)} />
+          <FeaturedWork projects={featuredProjects.slice(0, 5)} />
         </div>
       </section>
 
@@ -231,8 +231,8 @@ export default function Home() {
               Interested in working together?
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-2">
-              I'm looking for software engineering opportunities where I can keep building
-              production software with people who care about the craft.
+              I'm looking for software engineering and machine learning opportunities where I can
+              keep building with people who care about the craft.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
               <LinkButton to="/contact" variant="solid" size="md">

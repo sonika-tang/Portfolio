@@ -1,9 +1,9 @@
 export const site = {
   name: "Tang Sonika",
   firstName: "Sonika",
-  title: "Full-Stack Software Engineer",
+  title: "Software & Machine Learning Engineer",
   intro:
-    "Building practical software with modern web technologies, mobile development, and user-centered design.",
+    "Building practical software and machine learning projects, from production web systems and mobile apps to Khmer-language data pipelines.",
   location: "Phnom Penh, Cambodia",
   email: "sonikatang630@gmail.com",
   phone: "+855 16 974 060",
@@ -20,15 +20,20 @@ export const site = {
 /** Current standing — shown directly under the hero introduction. */
 export const currentStatus = [
   { label: "Software Engineering Student", detail: "Bachelor of Computer Science, CADT" },
-  { label: "Available for Software Engineering", detail: "Internships & graduate roles", available: true },
+  { label: "Available for Software Engineering & ML", detail: "Internships & graduate roles", available: true },
 ] as const;
 
 /** Quick overview highlights — the ten-second read. */
 export const highlights = [
   {
-    title: "Three months Internship in Japanese companyese company",
+    title: "Three-month internship with a Japanese company",
     detail:
-      "Completed an international internship, contributing production features to a live business system alongside senior engineers.",
+      "Worked remotely for NEXT MAKE Inc. (Osaka), completing 18 features, enhancements and bug fixes on a live business system.",
+  },
+  {
+    title: "Machine learning and data",
+    detail:
+      "Built a Khmer text pipeline over 3,726 news articles and trained credit-risk models on 31,650 loan records.",
   },
   {
     title: "Leadership and mentoring",
@@ -44,29 +49,41 @@ export const highlights = [
 
 /** Featured technologies — the stack I actually work in. */
 export const featuredTech = [
+  "Python",
   "TypeScript",
   "JavaScript",
+  "scikit-learn",
+  "Pandas",
+  "Jupyter Notebook",
+  "khmer-nltk",
+  "BeautifulSoup",
+  "Gradio",
   "React",
   "Next.js",
+  "React Admin",
   "NestJS",
   "Node.js",
-  "React Admin",
+  "Express.js",
   "Prisma",
   "Material UI",
   "Flutter",
-  "Firebase",
-  "AWS",
-  "PostgreSQL",
   "MySQL",
-  "Figma",
-  "Dokcer",
+  "PostgreSQL",
+  "SQLite",
+  "Firebase",
+  "Docker",
+  "AWS",
+  "GitHub Actions",
   "Git",
   "GitHub",
+  "Pytest",
+  "Vitest",
+  "Figma",
 ] as const;
 
 export const stats = [
-  { value: "3", label: "Months engineering in Japan", hint: "International internship" },
-  { value: "6+", label: "Projects shipped", hint: "Web, mobile & enterprise" },
+  { value: "3", label: "Months at a Japanese company", hint: "Remote internship, NEXT MAKE Inc." },
+  { value: "6+", label: "Projects shipped", hint: "Web, mobile, data & ML" },
   { value: "20+", label: "Certificates earned", hint: "Technical & leadership" },
   { value: "3", label: "Languages spoken", hint: "Khmer, English, Japanese" },
 ] as const;
