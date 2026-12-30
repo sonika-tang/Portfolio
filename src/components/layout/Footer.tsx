@@ -2,10 +2,9 @@ import { Link } from "react-router-dom";
 import { site } from "@/data/site";
 
 const explore = [
-  { to: "/experience", label: "Experience" },
+  { to: "/experience", label: "Experience & Award" },
   { to: "/projects", label: "Work" },
-  { to: "/achievements", label: "Achievements" },
-  { to: "/resume", label: "Résumé" },
+  { to: "/certifications", label: "Certifications" },
 ];
 const more = [
   { to: "/contact", label: "Contact" },

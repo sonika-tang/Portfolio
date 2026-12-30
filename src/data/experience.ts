@@ -18,6 +18,27 @@ export interface Experience {
   gallery?: { src: string; caption: string; pending?: boolean; aspect?: string }[];
 }
 
+export interface Award {
+  id: string;
+  title: string;
+  org: string;
+  date: string;
+  description: string;
+  image: { src: string; caption: string };
+}
+
+export const awards: Award[] = [
+  {
+    id: "nextgen-first-place",
+    title: "First Place Award — Team Domra",
+    org: "Next Gen Engagement Program, Batch II",
+    date: "2025",
+    description:
+      "Won first place with team Domra at the Next Gen Engagement Program, organised at the Institute of Digital Technology, CADT.",
+    image: { src: "/experience/award-domra.jpg", caption: "Team Domra receiving the First Place Award" },
+  },
+];
+
 export const experiences: Experience[] = [
   {
     id: "japan-internship",
@@ -70,7 +91,30 @@ export const experiences: Experience[] = [
       "Clear communication matters",
     ],
     gallery: [
-      { src: "/experience/japan-1.jpg", caption: "With the internship team" }
+      { src: "/experience/japan-1.jpg", caption: "With the internship team", aspect: "aspect-[16/9]" },
+      { src: "/experience/japan-2.jpg", caption: "Internship group", aspect: "aspect-[16/9]" },
+    ],
+  },
+  {
+    id: "francotech-2026",
+    role: "Volunteer — Protocol",
+    company: "FrancoTech 2026",
+    location: "Phnom Penh, Cambodia",
+    period: "Nov 2026",
+    type: "volunteer",
+    summary:
+      "Volunteered in a protocol role at FrancoTech 2026, the innovation fair held alongside the 20th Francophonie Summit in Phnom Penh.",
+    overview:
+      "FrancoTech 2026 was the innovation fair held alongside the 20th Francophonie Summit, from 14 to 16 November 2026 at the Koh Pich Convention and Exhibition Centre in Phnom Penh. Under the theme \"One Francophone Community, One Digital Future\", it opened with more than 200 exhibitors from 90 countries. I volunteered in a protocol role.",
+    responsibilities: ["Served in a protocol role at an international innovation event"],
+    challenges: [],
+    results: [],
+    achievements: ["Volunteered at an international event held alongside the 20th Francophonie Summit"],
+    tech: ["Protocol", "International Events"],
+    lessons: [],
+    gallery: [
+      { src: "/experience/francotech-protocol.jpg", caption: "At FrancoTech 2026, Phnom Penh", aspect: "aspect-[4/3]" },
+      { src: "/experience/francotech-group.jpg", caption: "FrancoTech 2026 closing ceremony, 16 November 2026", aspect: "aspect-[4/3]" },
     ],
   },
   {
@@ -85,7 +129,7 @@ export const experiences: Experience[] = [
     overview:
       "Over six months I helped run the second batch of the Next Gen Engagement Program — not as a participant, but as one of the people responsible for it. I co-organised the program and trained the incoming cohort on the skills they would need for the year ahead, then guided them through building something real.",
     responsibilities: [
-      "Co-organised the program as a co team leader across a six-month cycle",
+      "Co-organised the program as a co-team leader across a six-month cycle",
       "Trained junior students on the essential skills for their coming year",
       "Coordinated tasks, timelines and support across the team",
     ],
@@ -117,28 +161,6 @@ export const experiences: Experience[] = [
       "Clear structure and explicit ownership keep a team moving",
     ],
     gallery: [{ src: "/experience/nextgen.jpg", caption: "Next Gen Engagement Program" }],
-  },
-  {
-    id: "francotech-2026",
-    role: "Volunteer — Protocol",
-    company: "FrancoTech 2026",
-    location: "Phnom Penh, Cambodia",
-    period: "Nov 2026",
-    type: "volunteer",
-    summary:
-      "Volunteered in a protocol role at FrancoTech 2026, the innovation fair held alongside the 20th Francophonie Summit in Phnom Penh.",
-    overview:
-      "FrancoTech 2026 was the innovation fair held alongside the 20th Francophonie Summit, from 14 to 16 November 2026 at the Koh Pich Convention and Exhibition Centre in Phnom Penh. Under the theme \"One Francophone Community, One Digital Future\", it opened with more than 200 exhibitors from 90 countries. I volunteered in a protocol role.",
-    responsibilities: ["Served in a protocol role at an international innovation event"],
-    challenges: [],
-    results: [],
-    achievements: ["Volunteered at an international event held alongside the 20th Francophonie Summit"],
-    tech: ["Protocol", "International Events"],
-    lessons: [],
-    gallery: [
-      { src: "/experience/francotech-protocol.jpg", caption: "At FrancoTech 2026, Phnom Penh", aspect: "aspect-[4/3]" },
-      { src: "/experience/francotech-group.jpg", caption: "FrancoTech 2026 closing ceremony, 16 November 2026", aspect: "aspect-[4/3]" },
-    ],
   },
   {
     id: "dgf-2025",
@@ -176,5 +198,87 @@ export const experiences: Experience[] = [
       "Every role affects the experience people actually have",
     ],
     gallery: [{ src: "/experience/dgf.jpg", caption: "Digital Government Forum" }],
+  },
+  {
+    id: "cdc-digital-literacy-2026",
+    role: "Volunteer — AI & Digital Safety Trainer",
+    company: "Community Development Centre (CDC)",
+    location: "Cambodia",
+    period: "Dec 2026",
+    type: "volunteer",
+    summary:
+      "Trained 15 community members in AI for education and digital safety over three sessions at a Community Development Centre.",
+    overview:
+      "Not everyone has equal access to digital knowledge, and people with limited digital literacy risk being left behind. Our team reached out to a Community Development Centre with one vision: bridging the digital gap through community collaboration to uplift Cambodia. As a trainer, I helped participants understand AI, use it in education and everyday tasks, and stay safe online.",
+    responsibilities: [
+      "Trained participants in AI in Education and Digital Safety",
+      "Made AI education understandable to people of all backgrounds",
+      "Helped participants use AI tools for education and everyday activities",
+      "Built awareness of responsible AI use, privacy and online security",
+    ],
+    challenges: [
+      {
+        title: "Different digital literacy levels",
+        detail:
+          "Participants started from very different levels. The answer is to begin with fundamental concepts and give step-by-step guidance.",
+      },
+      {
+        title: "Limited training time",
+        detail:
+          "Three sessions cannot cover everything. Essential topics have to come first, in well-organised lessons, with materials for self-learning between sessions.",
+      },
+      {
+        title: "Limited digital equipment",
+        detail:
+          "There were not enough devices for everyone. Shared practice activities help, along with seeking additional equipment support.",
+      },
+    ],
+    results: [
+      "Completed 3 training sessions",
+      "Reached 15 participants: teachers, administrators, volunteers, interns and students",
+    ],
+    achievements: ["Trained 15 community members in AI and digital safety"],
+    tech: ["Training", "AI in Education", "Digital Safety", "Community Outreach"],
+    lessons: [
+      "Start with the fundamentals and go step by step",
+      "Teach what matters most first, and leave materials people can study on their own",
+      "Plan activities around the equipment people actually have",
+    ],
+    gallery: [
+      { src: "/experience/CDC-Me.jpeg", caption: "Leading a session on AI chat assistants", aspect: "aspect-[4/3]" },
+      { src: "/experience/CDC-Training.jpeg", caption: "With participants at the Community Development Centre", aspect: "aspect-[4/3]" },
+    ],
+  },
+  {
+    id: "ais-peer-2-peer",
+    role: "Head of Peer 2 Peer Club",
+    company: "American Intercon School (AIS)",
+    location: "Phnom Penh, Cambodia",
+    period: "Nov 2022 - Nov 2023",
+    type: "leadership",
+    summary:
+      "Led the Peer 2 Peer club in high school and taught Grade 12 Math, in a student club focused on Math, Physics and Chemistry.",
+    overview:
+      "In high school I was head of the Peer 2 Peer club, where students help other students learn. The club focused on teaching core subjects: Math, Physics and Chemistry. I led it for a year and taught Grade 12 Math, as part of the third generation of the AIS Student Council.",
+    responsibilities: [
+      "Led the Peer 2 Peer club and its members for one year",
+      "Taught Grade 12 Math to fellow students",
+      "Guided the club's teaching in Math, Physics and Chemistry",
+    ],
+    challenges: [],
+    results: [
+      "Ran the club successfully for a full year",
+      "Students improved in the subjects we taught",
+    ],
+    achievements: ["Led a student teaching club for one year"],
+    tech: ["Leadership", "Peer Teaching", "Math", "Physics", "Chemistry"],
+    lessons: [
+      "Explaining a topic simply means understanding it well first",
+      "Every student learns at a different pace, so patience matters",
+      "Leading a club means planning ahead and supporting its members",
+    ],
+    gallery: [
+      { src: "/experience/ais-certificate.jpg", caption: "Certificate of Achievement, AIS Student Council", aspect: "aspect-[7/5]" },
+    ],
   },
 ];

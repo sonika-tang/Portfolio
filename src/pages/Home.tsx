@@ -7,7 +7,6 @@ import { LinkButton } from "@/components/ui/Button";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { site, currentStatus, highlights, featuredTech, stats } from "@/data/site";
 import { featuredProjects } from "@/data/projects";
-import { achievements } from "@/data/achievements";
 
 export default function Home() {
   return (
@@ -69,7 +68,7 @@ export default function Home() {
                     )}
                     {s.label}
                   </dt>
-                  <dd className="shrink-0 text-right text-[0.85rem] text-ink-3">{s.detail}</dd>
+                  <dd className="text-right text-[0.85rem] text-ink-3">{s.detail}</dd>
                 </div>
               ))}
             </motion.dl>
@@ -102,7 +101,7 @@ export default function Home() {
             transition={{ duration: 0.9, delay: 0.12 }}
           >
             <Media
-              src="/portrait.jpg"
+              src="/portrait.PNG"
               alt="Tang Sonika"
               caption="Professional portrait"
               aspect="aspect-[3.6/5]"
@@ -133,7 +132,7 @@ export default function Home() {
 
         {/* Figures */}
         <Reveal>
-          <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
+          <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="font-mono text-4xl tabular-nums text-ink sm:text-5xl">{s.value}</dt>
@@ -158,13 +157,28 @@ export default function Home() {
                 The stack I work in day to day, across production and personal projects.
               </p>
             </div>
-            <ul className="grid grid-cols-2 gap-x-8 sm:grid-cols-3">
-              {featuredTech.map((t) => (
-                <li key={t} className="border-b border-line py-3 text-[1rem] text-ink">
-                  {t}
-                </li>
+            <dl>
+              {featuredTech.map((g) => (
+                <div
+                  key={g.category}
+                  className="grid items-baseline gap-x-10 gap-y-2 border-b border-line py-6 first:pt-0 sm:grid-cols-[12rem_1fr]"
+                >
+                  <dt className="text-[1.05rem] font-semibold leading-snug tracking-tight text-ink">{g.category}</dt>
+                  <dd>
+                    <ul className="flex flex-wrap text-[1.05rem] leading-loose text-ink-2">
+                      {g.items.map((t, i) => (
+                        <li key={t}>
+                          {t}
+                          {i < g.items.length - 1 && (
+                            <span aria-hidden="true" className="px-2.5 text-ink-3">·</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
         </Reveal>
       </section>
@@ -191,36 +205,6 @@ export default function Home() {
         <div className="mt-16">
           <FeaturedWork projects={featuredProjects.slice(0, 5)} />
         </div>
-      </section>
-
-      {/* ── Latest achievements ────────────────────────── */}
-      <section className="measure mt-26 sm:mt-38">
-        <Reveal>
-          <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-10">
-            <div className="flex items-baseline gap-4">
-              <span className="font-mono text-[0.8rem] text-accent">04</span>
-              <span className="label">Recent recognition</span>
-            </div>
-            <Link to="/achievements" className="a-underline text-[0.95rem] text-ink">
-              All achievements →
-            </Link>
-          </div>
-        </Reveal>
-
-        <ol className="mt-10">
-          {achievements.slice(0, 4).map((a, i) => (
-            <Reveal key={a.id} delay={Math.min(i * 0.04, 0.16)}>
-              <li className="grid grid-cols-[1fr] gap-x-10 gap-y-1 border-b border-line py-6 md:grid-cols-[9rem_1fr_auto]">
-                <span className="font-mono text-[0.8rem] text-ink-3">{a.date}</span>
-                <span className="max-w-prose">
-                  <span className="block text-[1.08rem] font-medium text-ink">{a.title}</span>
-                  <span className="mt-1 block text-[0.95rem] leading-relaxed text-ink-2">{a.org}</span>
-                </span>
-                <span className="label md:text-right">{a.category}</span>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
       </section>
 
       {/* ── Call to action ─────────────────────────────── */}

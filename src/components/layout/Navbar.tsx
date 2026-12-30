@@ -6,10 +6,10 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { to: "/experience", label: "Experience" },
+  { to: "/", label: "Home" },
+  { to: "/experience", label: "Experience & Award" },
   { to: "/projects", label: "Work" },
-  { to: "/achievements", label: "Achievements" },
-  { to: "/resume", label: "Résumé" },
+  { to: "/certifications", label: "Certifications" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -57,6 +57,7 @@ export function Navbar() {
                 <NavLink
                   key={item.to}
                   to={item.to}
+                  end={item.to === "/"}
                   className={({ isActive }) =>
                     cn(
                       "text-[0.9rem] transition-colors",
@@ -102,7 +103,7 @@ export function Navbar() {
               </button>
             </div>
             <nav className="measure mt-4 flex flex-col">
-              {[{ to: "/", label: "Home" }, ...navItems].map((item, i) => (
+              {navItems.map((item, i) => (
                 <motion.div
                   key={item.to}
                   initial={{ opacity: 0, y: 8 }}

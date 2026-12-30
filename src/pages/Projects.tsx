@@ -17,12 +17,12 @@ export default function Projects() {
       <PageHeader
         index="Work"
         eyebrow="Selected case studies"
-        title="Every project, told properly."
+        title="Every project I have worked on."
         description="Not a wall of cards. Each of these is a case study — the problem, the thinking, the build and what I learned."
       />
 
-      <section className="measure mt-16">
-        <WorkIndex projects={featured} />
+      <section className="measure">
+        <WorkIndex projects={featured} showImages />
       </section>
 
       {other.length > 0 && (

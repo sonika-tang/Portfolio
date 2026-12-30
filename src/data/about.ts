@@ -73,7 +73,7 @@ export const careerGoals = [
   "Grow into a versatile full-stack engineer with production experience",
   "Deepen expertise in scalable web and mobile architecture",
   "Contribute to products with real, measurable user impact",
-  "Keep working across cultures — building on my experience in Japan",
+  "Keep working across cultures — building on my internship with a Japanese company",
   "Mentor and uplift junior developers in Cambodia's tech community",
 ];
 
@@ -90,7 +90,7 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Machine Learning & Data",
+    category: "Machine Learning, Data & Quantum",
     skills: [
       { name: "Python", level: 60 },
       { name: "scikit-learn", level: 60 },
@@ -99,6 +99,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Khmer NLP (khmer-nltk)", level: 60 },
       { name: "Web Scraping (BeautifulSoup)", level: 60 },
       { name: "Gradio", level: 60 },
+      { name: "Streamlit", level: 60 },
+      { name: "Qiskit", level: 60 },
     ],
   },
   {
@@ -178,7 +180,7 @@ export const interests = [
 
 export const funFacts = [
   "I build products Khmer-first — localisation is a design choice, not an afterthought.",
-  "I interned as a software engineer in Japan.",
+  "I interned remotely with a software company in Osaka, Japan.",
   "I integrated Cambodia's Bakong KHQR into a mobile app.",
   "I've trained and mentored an entire cohort of junior students.",
   "I code across three language stacks: web (JS/TS), mobile (Dart), and systems (C++).",

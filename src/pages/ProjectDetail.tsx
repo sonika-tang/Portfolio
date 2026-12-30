@@ -2,37 +2,41 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Seo } from "@/components/Seo";
-import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
+import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { FeatureGrid } from "@/components/FeatureGrid";
+import { ProjectResults } from "@/components/ProjectResults";
+import { LeadShot, ProjectShots } from "@/components/ProjectShots";
+import { briefs } from "@/data/briefs";
+import { architectures } from "@/data/architecture";
 import { getProject, allProjects, type Project } from "@/data/projects";
 
-/** A numbered narrative section — the core unit of the case study. */
+/** A numbered section, the core unit of the case study. */
 function Chapter({
   n,
   title,
+  wide,
   children,
 }: {
   n: string;
   title: string;
+  /** Use the full column, for diagrams and grids */
+  wide?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <Reveal>
-      <section className="grid gap-x-12 gap-y-4 border-t border-line py-12 md:grid-cols-[10rem_1fr]">
+      <section className="grid gap-x-12 gap-y-6 border-t border-line py-12 md:grid-cols-[10rem_minmax(0,1fr)]">
         <div className="flex items-baseline gap-4 md:flex-col md:gap-2">
           <span className="font-mono text-[0.8rem] text-ink-3">{n}</span>
           <h2 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink-3">
             {title}
           </h2>
         </div>
-        <div className="max-w-prose">{children}</div>
+        <div className={wide ? "min-w-0" : "max-w-prose"}>{children}</div>
       </section>
     </Reveal>
   );
-}
-
-function Prose({ children }: { children: React.ReactNode }) {
-  return <p className="text-lg leading-relaxed text-ink-2 text-pretty">{children}</p>;
 }
 
 export default function ProjectDetail() {
@@ -43,98 +47,108 @@ export default function ProjectDetail() {
   const idx = allProjects.findIndex((p) => p.slug === project.slug);
   const next: Project = allProjects[(idx + 1) % allProjects.length];
 
-  // Build the ordered chapter list, skipping empty optional ones.
-  const chapters: { title: string; node: React.ReactNode }[] = [];
-  chapters.push({ title: "Overview", node: <Prose>{project.overview}</Prose> });
-  chapters.push({ title: "The problem", node: <Prose>{project.problem}</Prose> });
-  if (project.research) chapters.push({ title: "Research", node: <Prose>{project.research}</Prose> });
-  if (project.design) chapters.push({ title: "Design", node: <Prose>{project.design}</Prose> });
+  const brief = briefs[project.slug];
+  const diagram = architectures[project.slug];
 
-  if (project.decisions?.length)
-    chapters.push({
-      title: "Design decisions",
+  // Concise chapters, with visuals where they help. Empty optional ones are skipped.
+  const chapters: { title: string; node: React.ReactNode; wide?: boolean }[] = [
+    {
+      title: "Overview",
+      wide: true,
       node: (
-        <ol className="space-y-8">
-          {project.decisions.map((d, i) => (
-            <li key={d.choice} className="grid grid-cols-[auto_1fr] gap-x-5">
-              <span className="font-mono text-[0.8rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="text-[1.1rem] font-semibold leading-snug text-ink">{d.choice}</h3>
-                <p className="mt-2 text-[1rem] leading-relaxed text-ink-2">{d.why}</p>
-              </div>
+        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {[
+            { k: "Problem", v: brief?.problem ?? project.problem },
+            { k: "Solution", v: brief?.solution ?? project.solution },
+          ].map((o) => (
+            <div key={o.k}>
+              <dt className="text-[1.02rem] font-semibold text-ink">{o.k}</dt>
+              <dd className="mt-2 text-[1.05rem] leading-relaxed text-ink-2 text-pretty">{o.v}</dd>
+            </div>
+          ))}
+        </dl>
+      ),
+    },
+    { title: "Features", wide: true, node: <FeatureGrid features={project.features} /> },
+  ];
+
+  if (diagram)
+    chapters.push({ title: "Architecture", wide: true, node: <ArchitectureDiagram architecture={diagram} /> });
+
+  if (brief?.steps?.length)
+    chapters.push({
+      title: "How it works",
+      wide: true,
+      node: (
+        <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {brief.steps.map((s, i) => (
+            <li key={s.title} className="border-t border-line-2 pt-4">
+              <span className="font-mono text-[0.8rem] tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 text-[1.02rem] font-semibold leading-snug text-ink">{s.title}</h3>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2 text-pretty">{s.detail}</p>
             </li>
           ))}
         </ol>
       ),
     });
 
-  chapters.push({ title: "The solution", node: <Prose>{project.solution}</Prose> });
-
-  chapters.push({
-    title: "Features",
-    node: (
-      <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2">
-        {project.features.map((f) => (
-          <li key={f} className="border-t border-line pt-3 text-[0.98rem] leading-relaxed text-ink-2">
-            {f}
-          </li>
-        ))}
-      </ul>
-    ),
-  });
-
-  if (project.architecture)
+  if (brief?.decisions?.length)
     chapters.push({
-      title: "Architecture",
+      title: "Key decisions",
+      wide: true,
       node: (
-        <>
-          <Prose>{project.architecture}</Prose>
-          {project.database && <p className="mt-5 text-[0.98rem] leading-relaxed text-ink-2">{project.database}</p>}
-        </>
+        <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {brief.decisions.map((d) => (
+            <li key={d.choice} className="border-t border-line-2 pt-4">
+              <h3 className="text-[1.02rem] font-semibold leading-snug text-ink">{d.choice}</h3>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2 text-pretty">{d.why}</p>
+            </li>
+          ))}
+        </ul>
       ),
     });
 
-  if (project.implementation)
-    chapters.push({ title: "Implementation", node: <Prose>{project.implementation}</Prose> });
-
   chapters.push({
     title: "My contribution",
+    wide: true,
     node: (
-      <ul className="space-y-3">
-        {project.contribution.map((c) => (
-          <li key={c} className="text-[1.02rem] leading-relaxed text-ink-2">
-            {c}
-          </li>
-        ))}
-      </ul>
+      <>
+        <ol className="grid gap-x-10 sm:grid-cols-2">
+          {project.contribution.map((c, i) => (
+            <li key={c} className="flex items-baseline gap-4 border-t border-line py-4">
+              <span className="font-mono text-[0.8rem] tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[1.02rem] leading-relaxed text-ink">{c}</span>
+            </li>
+          ))}
+        </ol>
+        {brief?.team && <p className="mt-6 max-w-prose text-[0.95rem] leading-relaxed text-ink-3">{brief.team}</p>}
+      </>
     ),
   });
 
-  chapters.push({
-    title: "Challenges",
-    node: (
-      <ul className="space-y-3">
-        {project.challenges.map((c) => (
-          <li key={c} className="text-[1.02rem] leading-relaxed text-ink-2">
-            {c}
-          </li>
-        ))}
-      </ul>
-    ),
-  });
-
-  if (project.results) chapters.push({ title: "Results", node: <Prose>{project.results}</Prose> });
+  if (brief?.results) chapters.push({ title: "Results", wide: true, node: <ProjectResults results={brief.results} /> });
 
   chapters.push({
-    title: "Lessons learned",
+    title: "Reflection",
+    wide: true,
     node: (
-      <ul className="space-y-3">
-        {project.lessons.map((l) => (
-          <li key={l} className="text-[1.02rem] leading-relaxed text-ink-2">
-            {l}
-          </li>
+      <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        {[
+          { k: "What was hard", items: project.challenges },
+          { k: "What I learned", items: project.lessons },
+        ].map((col) => (
+          <div key={col.k}>
+            <h3 className="text-[1.02rem] font-semibold text-ink">{col.k}</h3>
+            <ul className="mt-4">
+              {col.items.slice(0, 3).map((item) => (
+                <li key={item} className="border-t border-line py-3.5 text-[0.98rem] leading-relaxed text-ink-2 text-pretty">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     ),
   });
 
@@ -206,59 +220,18 @@ export default function ProjectDetail() {
         )}
       </div>
 
-      {/* ── Lead image ──────────────────────────────── */}
-      <div className="measure mt-16">
-        <Media
-          src={project.gallery[0]?.src}
-          alt={`${project.title} — lead image`}
-          caption={project.gallery[0]?.caption ?? "Lead image"}
-          pending={project.gallery[0]?.pending}
-          aspect="aspect-[16/9]"
-        />
-      </div>
+      <LeadShot key={project.slug} shot={project.gallery[0]} title={project.title} />
 
       {/* ── Narrative chapters ──────────────────────── */}
       <div className="measure mt-16">
         {chapters.map((c, i) => (
-          <Chapter key={c.title} n={String(i + 1).padStart(2, "0")} title={c.title}>
+          <Chapter key={c.title} n={String(i + 1).padStart(2, "0")} title={c.title} wide={c.wide}>
             {c.node}
           </Chapter>
         ))}
-
-        {/* Development timeline */}
-        {project.timeline && (
-          <Chapter n={String(chapters.length + 1).padStart(2, "0")} title="Timeline">
-            <ol className="space-y-6">
-              {project.timeline.map((t) => (
-                <li key={t.date} className="grid grid-cols-[7rem_1fr] gap-4">
-                  <span className="font-mono text-[0.8rem] text-ink-3">{t.date}</span>
-                  <div>
-                    <div className="text-[1rem] font-semibold text-ink">{t.title}</div>
-                    <p className="mt-1 text-[0.95rem] leading-relaxed text-ink-2">{t.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Chapter>
-        )}
       </div>
 
-      {/* ── Gallery ─────────────────────────────────── */}
-      <section className="measure mt-16 border-t border-line pt-16">
-        <span className="label">Screens &amp; gallery</span>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {project.gallery.map((g, i) => (
-            <Media
-              key={i}
-              src={g.src}
-              alt={g.caption}
-              caption={g.caption}
-              pending={g.pending}
-              aspect={i === 0 ? "aspect-[16/10]" : "aspect-[4/3]"}
-            />
-          ))}
-        </div>
-      </section>
+      <ProjectShots key={`${project.slug}-shots`} shots={project.gallery.slice(1)} />
 
       {/* ── Next ────────────────────────────────────── */}
       <section className="measure mt-24">

@@ -1,4 +1,4 @@
-export type ProjectStatus = "production" | "academic" | "internship" | "research";
+export type ProjectStatus = "production" | "academic" | "internship" | "research" | "hobby";
 
 export interface ProjectLink {
   label: string;
@@ -47,8 +47,8 @@ export interface Project {
   timeline?: { date: string; title: string; detail: string }[];
   links: ProjectLink[];
   /**
-   * Screenshot/gallery placeholders. Replace `src` with real assets in /public/projects.
-   * `pending: true` renders a labelled placeholder in the UI.
+   * Screenshots, stored in /public/projects. `pending: true` means the file is not there yet:
+   * the case study leaves it out. Add the file, then remove the flag to show it.
    */
   gallery: { src: string; caption: string; pending?: boolean }[];
 }
@@ -99,12 +99,10 @@ export const projects: Project[] = [
     solution:
       "A structured management platform built on a NestJS API with Prisma over a relational schema, and a React Admin interface using Material UI. Data integrity is enforced at the schema level, the interface follows patterns staff already recognise, and the codebase is written to be maintained by the team long after any one contributor leaves.",
     features: [
-      "Centralised vehicle and operational record management",
-      "Role-aware workflows matching existing staff processes",
-      "Relational data model with integrity constraints enforced via Prisma",
-      "Admin interface built on React Admin and Material UI conventions",
-      "Type-safe end to end with TypeScript across API and client",
-      "Delivered through Git-based version control and code review",
+      "Vehicle and work records managed in one place",
+      "Workflows by staff role that match existing processes",
+      "Multi-day scheduling with live overlap warnings",
+      "Search and list filters for staff, vehicle, colour and memo",
     ],
     contribution: [
       "Built multi-day project scheduling end to end: Prisma migration, API changes and timeline rendering",
@@ -133,7 +131,7 @@ export const projects: Project[] = [
     links: [],
     gallery: [
       { src: "/projects/automobile-management-system/cover.png", caption: "System overview" },
-      { src: "/projects/automobile-management-system/dashboard.png", caption: "Dashboard" },
+      { src: "/projects/automobile-management-system/dashboard.png", caption: "Dashboard", pending: true },
     ],
     timeline: [
       { date: "Apr 2026", title: "Team & tooling", detail: "Set up the environment and learned the team's workflow." },
@@ -182,14 +180,12 @@ export const projects: Project[] = [
     solution:
       "A full-stack lexicon portal with secure authentication, category browsing, favourites, and a contribution + moderation workflow. A REST API backed by MySQL and Sequelize serves term data, while an admin dashboard manages words and users.",
     features: [
-      "Secure user authentication (JWT + bcrypt)",
-      "Search terms and explore featured content",
+      "Secure sign-in with JWT and bcrypt",
+      "Search terms and browse by technical category",
       "Save favourite word cards to a personal list",
-      "Browse terms by technical category",
       "Contribute new terms and request missing words",
-      "Feedback directly on word cards",
-      "Admin dashboard: manage words, users and platform activity",
-      "Swagger-documented REST API",
+      "Give feedback directly on word cards",
+      "Admin dashboard for words, users and activity",
     ],
     contribution: [
       "Developed the correction-request API for community contributions",
@@ -218,9 +214,9 @@ export const projects: Project[] = [
     ],
     gallery: [
       { src: "/projects/domra-tech/cover.png", caption: "Home & search" },
-      { src: "/projects/domra-tech/word-card.png", caption: "Word card with feedback" },
-      { src: "/projects/domra-tech/admin.png", caption: "Admin dashboard" },
-      { src: "/projects/domra-tech/swagger.png", caption: "Swagger API docs" },
+      { src: "/projects/domra-tech/word-card.png", caption: "Word card with feedback", pending: true },
+      { src: "/projects/domra-tech/admin.png", caption: "Admin dashboard", pending: true },
+      { src: "/projects/domra-tech/swagger.png", caption: "Swagger API docs", pending: true },
     ],
     timeline: [
       { date: "Aug 2025", title: "Correction requests", detail: "Correction-request API, pagination and Swagger docs." },
@@ -238,7 +234,7 @@ export const projects: Project[] = [
     period: "Dec 2025 - Apr 2026",
     status: "academic",
     featured: true,
-    weight: 4,
+    weight: 6,
     tech: ["Flutter", "Dart", "Provider", "GoRouter", "SQLite", "Firebase", "REST API"],
     summary:
       "A Khmer technical dictionary app built by a team of four. I built its navigation, profile, favourites and word-contribution features, and its offline mode.",
@@ -258,13 +254,12 @@ export const projects: Project[] = [
     solution:
       "A Flutter app with Provider for state, GoRouter for navigation and a SQLite cache for reading words offline. Firebase handles sign-in and image storage, and the app consumes the Domra Tech REST API.",
     features: [
-      "Offline mode: SQLite caching for read access without a connection",
-      "Real-time search with 500ms debounced throttling",
-      "Speech-to-text voice search for accessibility",
-      "Full Khmer localisation with NotoSansKhmer typography",
-      "Community contribution flow with image uploads and validation",
+      "Offline word access through a SQLite cache",
+      "Search that updates as you type",
+      "Voice search with speech-to-text for accessibility",
+      "Full Khmer interface with Khmer typography",
+      "Word contributions with image uploads and validation",
       "Bakong KHQR payments for premium features",
-      "Firebase authentication and cloud image storage",
     ],
     contribution: [
       "Implemented route navigation with GoRouter",
@@ -288,8 +283,8 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", href: "https://github.com/sonika-tang/Domra-Tech-App", kind: "github" }],
     gallery: [
       { src: "/projects/domra-tech-app/cover.png", caption: "Search screen" },
-      { src: "/projects/domra-tech-app/contribution.png", caption: "Contribution flow" },
-      { src: "/projects/domra-tech-app/khqr.png", caption: "Bakong KHQR payment" },
+      { src: "/projects/domra-tech-app/contribution.png", caption: "Contribution flow", pending: true },
+      { src: "/projects/domra-tech-app/khqr.png", caption: "Bakong KHQR payment", pending: true },
     ],
   },
   
@@ -298,19 +293,19 @@ export const projects: Project[] = [
     title: "Khmer News Search Engine",
     subtitle: "Searching Khmer news, a language written without spaces between words",
     category: "Data & ML",
-    role: "NLP & Data Pipeline Developer",
-    period: "Nov 2026 - Present",
+    role: "NLP, Search App & Evaluation Developer",
+    period: "Nov 2026 - Dec 2026",
     status: "academic",
     featured: true,
     weight: 2,
-    tech: ["Python", "khmer-nltk", "BeautifulSoup", "Pandas", "Pytest", "GitHub Actions"],
+    tech: ["Python", "khmer-nltk", "BeautifulSoup", "Pandas", "Streamlit", "Pytest", "GitHub Actions"],
     summary:
-      "A search engine over a crawled corpus of 3,726 Khmer news articles, built by a team of four. I designed the project architecture, shared web crawler and CI, and built the Khmer word-segmentation and stop-word pipeline.",
-    indexNote: "NLP & data pipeline · In progress",
+      "A search engine over a crawled corpus of 3,726 Khmer news articles, built by a team of four. I designed the project architecture, shared web crawler and CI, and built the Khmer tokenization pipeline, the Streamlit search app and the evaluation runner.",
+    indexNote: "NLP & information retrieval · Team of four",
     impact:
-      "A reusable text pipeline that segments 1.43M Khmer tokens and reduces them to 898K (-37%) after stop-word removal.",
+      "A working Khmer search app. BM25 ranked best of three methods, with 0.895 nDCG@10 and 0.981 MRR@10 over 40 test queries.",
     research:
-      "Khmer is written without spaces between words, so simple keyword matching works poorly, and many Cambodian news sites have limited search. The project asks how word segmentation affects retrieval quality, and how ranking models compare on the same Khmer queries.",
+      "Khmer is written without spaces between words, so simple keyword matching works poorly, and many Cambodian news sites have limited search. The project segments the text into words first, then asks how retrieval methods compare on the same Khmer queries.",
     decisions: [
       {
         choice: "One shared crawler, four site adapters",
@@ -326,47 +321,296 @@ export const projects: Project[] = [
       },
     ],
     implementation:
-      "A Python pipeline from crawling to tokenized corpus: BeautifulSoup crawlers that respect robots.txt, JSON Lines output checked against a schema, khmer-nltk word segmentation with Khmer and English stop-word lists, and a report script that regenerates corpus statistics and charts. Tests and formatting checks run in GitHub Actions on pull requests.",
+      "A Python pipeline from crawling to ranked results: BeautifulSoup crawlers that respect robots.txt, JSON Lines output checked against a schema, khmer-nltk word segmentation with Khmer and English stop-word lists, and an inverted index behind Boolean, TF-IDF and BM25 search. A runner scores every method on the same queries and regenerates the results table. Tests and formatting checks run in GitHub Actions on pull requests.",
     results:
-      "The corpus is collected, cleaned and tokenized: 3,726 articles from four news sites. Indexing, ranking and evaluation are the next stages and are in progress.",
+      "On 40 test queries and 698 judged query-article pairs, BM25 scored 0.895 nDCG@10, ahead of TF-IDF (0.872) and Boolean search (0.544). BM25 also led on Precision@10 (0.785) and MRR@10 (0.981).",
     overview:
-      "Khmer-speaking readers, students and researchers often need to find news about a topic, but Khmer text is hard to search. This Information Retrieval course project builds a search engine over a Khmer news corpus and compares how tokenization and ranking models affect search quality.",
+      "Khmer-speaking readers, students and researchers often need to find news about a topic, but Khmer text is hard to search. This Information Retrieval course project builds a search engine over a Khmer news corpus and compares how well three retrieval methods answer the same queries.",
     problem:
       "Without spaces to mark word boundaries, a search engine cannot tell where one Khmer word ends and the next begins. Before anything can be ranked, the text has to be collected, cleaned and segmented consistently.",
     solution:
-      "A shared crawler collects articles from four public news sites into one schema. The text is normalised, segmented into words with khmer-nltk and filtered with stop-word lists, producing a tokenized corpus for indexing and retrieval experiments.",
+      "A shared crawler collects articles from four public news sites into one schema. The text is normalised, segmented into words with khmer-nltk and filtered with stop-word lists, then indexed. A Streamlit app lets readers search the corpus with Boolean, TF-IDF or BM25 and open the original article.",
     features: [
-      "Shared crawler core with per-site adapters",
+      "Shared crawler core with an adapter for each news site",
       "Respects robots.txt and limits request rate",
-      "Schema-validated JSON Lines dataset",
-      "Khmer word segmentation with khmer-nltk",
-      "Khmer and English stop-word removal",
-      "Reproducible corpus statistics and charts",
+      "Khmer word segmentation and stop-word removal",
+      "Boolean, TF-IDF and BM25 search in a Streamlit app",
+      "Dataset checked against one article schema",
+      "Evaluation with nDCG@10, Precision@10 and MRR@10",
     ],
     contribution: [
       "Designed the project architecture, article schema and shared crawler core",
       "Set up continuous integration for tests and formatting",
       "Collected 950 articles from Kampuchea Thmey",
       "Built the tokenization and stop-word pipeline, with tests",
-      "Produced the tokenized-corpus analysis and charts",
+      "Built the Streamlit search application",
+      "Wrote the evaluation metrics and the runner that scores every method",
+      "Built the blind judging sheets and judged my share of the query-article pairs",
     ],
     challenges: [
       "Segmenting a language that has no spaces between words",
       "Keeping data consistent across four different news sites",
       "Curating a Khmer stop-word list with few existing resources",
+      "Judging relevance fairly, without knowing which method returned a result",
     ],
     lessons: [
       "Data quality decides what every later stage can achieve",
       "Agreeing on a schema early lets a team collect data in parallel",
-      "Measuring each preprocessing step beats assuming it helps",
+      "A search engine needs judged queries before anyone can say it works",
     ],
     architecture:
-      "Crawler (shared core + site adapters) · schema validation · normalisation · khmer-nltk tokenization · corpus statistics. Planned next: inverted index, ranking models and evaluation.",
-    links: [],
+      "Crawler (shared core + site adapters) · schema validation · normalisation · khmer-nltk tokenization · inverted index · Boolean, TF-IDF and BM25 retrieval · Streamlit app · evaluation runner.",
+    links: [
+      { label: "GitHub", href: "https://github.com/veysean/khmer-news-search-engine", kind: "github" },
+    ],
     gallery: [
+      { src: "/projects/khmer-news-search-engine/search-app.png", caption: "Search application with BM25 results" },
       { src: "/projects/khmer-news-search-engine/cover.png", caption: "Effect of stop-word removal" },
       { src: "/projects/khmer-news-search-engine/article-length.png", caption: "Article length by source" },
       { src: "/projects/khmer-news-search-engine/term-frequency.png", caption: "Term frequency by rank" },
+    ],
+  },
+  {
+    slug: "khmer-news-classification",
+    title: "Khmer News Classification",
+    subtitle: "Sorting Khmer news articles into six categories",
+    category: "Data & ML",
+    role: "Machine Learning Developer",
+    period: "Dec 2026",
+    status: "academic",
+    featured: true,
+    weight: 3,
+    tech: ["Python", "scikit-learn", "khmer-nltk", "Pandas", "XLM-RoBERTa", "Streamlit", "Jupyter Notebook"],
+    summary:
+      "A Khmer text classifier built by a team of three for a machine learning course. I built the raw dataset of 3,504 articles, trained the TF-IDF + Logistic Regression model and ran the final model comparison.",
+    indexNote: "Machine learning · Khmer NLP",
+    impact:
+      "The team's best model reached 91.9% test accuracy, ahead of a fine-tuned transformer. My Logistic Regression model reached 90.4% at only 2.2 MB.",
+    research:
+      "Khmer has few labelled datasets and no spaces between words. The project asks whether simple classical models can compete with a large multilingual transformer on this task, and what each one costs to train and run.",
+    decisions: [
+      {
+        choice: "Start with a simple baseline",
+        why: "A majority-class baseline and Logistic Regression show how hard the task really is before spending time on larger models.",
+      },
+      {
+        choice: "Compare cost as well as accuracy",
+        why: "Training time, inference time and model size decide whether a model is practical, so they are reported next to the scores.",
+      },
+      {
+        choice: "Test on a news site the model never saw",
+        why: "Articles from the same site share a writing style. Holding out one whole source shows how well the model really generalises.",
+      },
+    ],
+    implementation:
+      "Jupyter notebooks cover data preparation, exploration, training and evaluation. Articles are cleaned, segmented with khmer-nltk and split 70/10/20, with related articles kept in the same split to limit leakage. TF-IDF features feed the scikit-learn models, and XLM-RoBERTa is fine-tuned for comparison.",
+    results:
+      "On 663 test articles, a character-level TF-IDF + Linear SVM scored 91.9% accuracy, Logistic Regression 90.4% and XLM-RoBERTa 87.8%. On a news site left out of training, the best model dropped to 81.1%, so generalising to new sources is still the main limit.",
+    overview:
+      "This project classifies Khmer news into politics, economy, entertainment, sport, technology and life. It covers the full workflow: building a labelled dataset from four news sites, cleaning it, training several models, comparing them and testing on an unseen source.",
+    problem:
+      "Khmer is a low-resource language written without spaces between words, so standard text-processing tools do not apply directly, and there is little evidence about which models work well for it.",
+    solution:
+      "A labelled dataset of Khmer news, three trained classifiers compared on the same test set, and a Streamlit demo that predicts the category of a pasted article.",
+    features: [
+      "Labelled dataset from four Cambodian news sites",
+      "Khmer cleaning and word segmentation",
+      "Logistic Regression, Linear SVM and XLM-RoBERTa",
+      "Comparison of accuracy, speed and model size",
+      "Test on a news source held out of training",
+      "Streamlit prediction demo",
+    ],
+    contribution: [
+      "Set up the project and built the raw dataset of 3,504 labelled articles",
+      "Carried out the exploratory data analysis",
+      "Trained the majority baseline and the TF-IDF + Logistic Regression model",
+      "Ran the final test-set comparison and produced the confusion matrices",
+      "Ran the held-out source experiment on DAP News",
+      "Added class scores and descriptions to the Streamlit demo",
+    ],
+    challenges: [
+      "Website sections that did not match the category they were mapped to",
+      "Near-duplicate articles that could leak between training and test data",
+      "Models learning a website's writing style instead of the topic",
+    ],
+    lessons: [
+      "A small classical model can beat a transformer when data is limited",
+      "A good random-split score does not prove a model generalises",
+      "Exploring the data first reveals problems that metrics hide",
+    ],
+    architecture:
+      "Frozen crawl snapshot · label mapping · cleaning and khmer-nltk segmentation · grouped train, validation and test splits · model notebooks · Streamlit demo.",
+    links: [
+      { label: "GitHub", href: "https://github.com/sonika-tang/khmer-news-category-classification", kind: "github" },
+    ],
+    gallery: [
+      { src: "/projects/khmer-news-classification/demo.png", caption: "Streamlit demo: predicting a Khmer sports article" },
+      { src: "/projects/khmer-news-classification/demo-scores.png", caption: "Demo result with a score for each category" },
+      { src: "/projects/khmer-news-classification/cover.png", caption: "Best model (Linear SVM): confusion matrix" },
+      { src: "/projects/khmer-news-classification/logistic-regression.png", caption: "Logistic Regression: confusion matrix" },
+      { src: "/projects/khmer-news-classification/held-out-source.png", caption: "Best model on an unseen news site" },
+    ],
+  },
+  {
+    slug: "bus-booking-microservices",
+    title: "Bus Booking Microservices",
+    subtitle: "Online bus tickets for Cambodia, paid with Bakong KHQR",
+    category: "Full-Stack",
+    role: "Project Setup & DevOps",
+    period: "Nov 2026 - Dec 2026",
+    status: "academic",
+    featured: true,
+    weight: 4,
+    tech: ["Node.js", "Express.js", "MySQL", "Docker", "Nginx", "GitHub Actions", "Prometheus", "Grafana"],
+    summary:
+      "A bus ticketing platform with four microservices, built by a team of five for a DevOps course. I set up the project foundation, automated Docker image publishing and added safety checks to deployment.",
+    indexNote: "Microservices · Project setup & DevOps",
+    impact:
+      "A shared service template, CI checks and a monitoring setup that the whole team built on, running on a cloud VM.",
+    decisions: [
+      {
+        choice: "One template for all four services",
+        why: "Every service starts with the same structure, health checks, logging and authentication, so teammates could move between them easily.",
+      },
+      {
+        choice: "Write the API contract first",
+        why: "Services depend on each other. Agreeing on the endpoints early let each person build their own service in parallel.",
+      },
+      {
+        choice: "Check the environment before deploying",
+        why: "A missing setting or an old database can break a release. The deploy script checks the .env file and applies database changes.",
+      },
+    ],
+    implementation:
+      "Each service is an Express app with its own MySQL database, running behind an Nginx gateway in Docker Compose. GitHub Actions runs linting, formatting and tests, then publishes images to the GitHub Container Registry when code reaches the main branch. Prometheus, Loki and Grafana collect metrics and logs.",
+    results:
+      "The team deployed the platform to a cloud VM, with real Bakong KHQR payments confirmed by the server and dashboards showing the health of every service.",
+    overview:
+      "Passengers can search for trips, choose seats, book and pay by scanning a KHQR code. Operators manage buses, routes and schedules. The course focus was on how the system is built, shipped and monitored, as well as the application itself.",
+    problem:
+      "At a ticket counter it is hard to see which seats are free, and the same seat can be sold twice. Splitting the system into services also adds work: each one has to be built, tested, deployed and monitored consistently.",
+    solution:
+      "Four services for users, schedules, bookings and payments, reached through one gateway. The database prevents double booking, and a booking is confirmed only after the payment is verified.",
+    features: [
+      "Trip search and seat selection",
+      "Seat holds and double-booking protection",
+      "Bakong KHQR payment",
+      "Admin pages for buses, routes and trips",
+      "Automated tests and image publishing",
+      "Metrics, logs and dashboards",
+    ],
+    contribution: [
+      "Set up the repository, the shared template for four services and the API contract",
+      "Wrote the initial Docker Compose, Nginx gateway, CI and monitoring configuration",
+      "Automated publishing of service images to the GitHub Container Registry",
+      "Added database changes and environment checks to the deploy script",
+      "Fixed trip-time validation and a session timer bug, and documented test results",
+    ],
+    challenges: [
+      "Keeping four services consistent while five people worked on them",
+      "Updating a live database safely during deployment",
+      "Tracing one request across several services",
+    ],
+    lessons: [
+      "A solid foundation saves the whole team time later",
+      "Deployment scripts should fail early, with a clear reason",
+      "Logs and metrics are part of the product, not an extra",
+    ],
+    architecture:
+      "Nginx gateway · identity, schedule, booking and payment services in Express · React frontend · Docker Compose on a cloud VM · Prometheus, Loki and Grafana for monitoring.",
+    database:
+      "One MySQL database per service. Each database can be reached only by the service that owns it.",
+    links: [
+      { label: "GitHub", href: "https://github.com/sonika-tang/Bus-Booking-Management-System-Microservices", kind: "github" },
+    ],
+    gallery: [
+      { src: "/projects/bus-booking-microservices/cover.png", caption: "Microservice architecture" },
+      { src: "/projects/bus-booking-microservices/passenger-home.png", caption: "Passenger home page" },
+      { src: "/projects/bus-booking-microservices/monitoring.png", caption: "Grafana service overview" },
+    ],
+  },
+  {
+    slug: "quantum-route-optimization",
+    title: "Quantum Route Optimization",
+    subtitle: "Comparing classical and quantum search for the shortest route in Phnom Penh",
+    category: "Research",
+    role: "Quantum Algorithm Developer (Grover)",
+    period: "Nov 2026 - Dec 2026",
+    status: "academic",
+    featured: true,
+    weight: 8,
+    tech: ["Python", "Qiskit", "FastAPI", "React", "Docker", "Pytest"],
+    summary:
+      "A quantum computing course project by a team of four that finds the shortest round trip between five places in Phnom Penh. I built the Grover oracle and solver, and the experiments comparing it with brute force.",
+    indexNote: "Quantum computing · Grover search",
+    impact:
+      "On a simulator, Grover search found the shortest of 24 routes with 98% probability using 3 oracle calls.",
+    research:
+      "Real roads include one-way streets, so the distance from A to B can differ from B to A. This is the Asymmetric Traveling Salesperson Problem, where the number of routes grows very quickly with each new place. The team compared brute force, QAOA and Grover search on the same road data.",
+    decisions: [
+      {
+        choice: "Search only the valid routes",
+        why: "Starting from the 24 valid routes instead of all 256 bit patterns cut the oracle calls from 12 to 3 and used about a third of the gates.",
+      },
+      {
+        choice: "Compute distances inside the circuit",
+        why: "The oracle receives only the distance matrix and a limit, and adds up each route itself, instead of being given the answer.",
+      },
+      {
+        choice: "Check against brute force",
+        why: "Tests confirm that the oracle marks exactly the same routes that brute force finds.",
+      },
+    ],
+    implementation:
+      "The Grover circuit uses 25 qubits and runs on the Qiskit Aer simulator. The oracle adds the road distances of a route and marks it when the total is within the limit. A FastAPI backend and React frontend let users pick places on a map and compare the algorithms.",
+    results:
+      "Grover found the 44.085 km optimum with 98% probability, needing about 7 cost evaluations on average against 12.5 for a brute-force search that stops at the answer. On a simulator it is still far slower in real time, and the distance limit came from brute force, so this demonstrates the method rather than a practical speed-up.",
+    overview:
+      "The project solves small instances of a route-planning problem with three approaches: brute force, QAOA and Grover search. All quantum circuits run on a simulator, using real road distances between five places in Phnom Penh.",
+    problem:
+      "Checking every route works for a few places, but the number of routes grows too fast for larger trips. Quantum search promises fewer checks, and the project measures what that means in practice.",
+    solution:
+      "Each algorithm runs on the same distance matrix and is compared with the exact brute-force answer. A web app makes the results easy to explore.",
+    features: [
+      "Brute force, QAOA and Grover search",
+      "Real road distances from OpenStreetMap data",
+      "Grover oracle that computes route costs in the circuit",
+      "Experiments on search space, qubits and simulators",
+      "Web app with a map and side-by-side comparison",
+    ],
+    contribution: [
+      "Set up the project structure the team worked in",
+      "Built the oracle, which adds up real road distances inside the circuit",
+      "Built the start state that holds only the 24 real routes",
+      "Built the solver, which sets the number of rounds and picks the fastest simulator",
+      "Designed and ran five experiments: start state, qubits, limit, shots and simulators",
+      "Compared Grover with brute force and produced the charts",
+      "Wrote tests that check the oracle against brute force",
+      "Prepared the Docker setup for hosting the web app",
+    ],
+    challenges: [
+      "Adding real distances inside a quantum circuit with a limited number of qubits",
+      "Simulating 25 qubits on a laptop",
+      "Reporting the result honestly, including where Grover does not win",
+    ],
+    lessons: [
+      "Fewer steps in theory does not mean less time in practice",
+      "Shrinking the search space matters as much as the algorithm",
+      "An exact reference answer makes quantum results testable",
+    ],
+    architecture:
+      "Python package with brute-force, QAOA and Grover modules · Qiskit Aer simulator · FastAPI backend · React and Leaflet frontend.",
+    links: [
+      { label: "GitHub", href: "https://github.com/sonika-tang/ATSP-classical-quantum-route-optimization", kind: "github" },
+    ],
+    gallery: [
+      { src: "/projects/quantum-route-optimization/route-planner.png", caption: "Route planner: Grover's route through five places in Phnom Penh" },
+      { src: "/projects/quantum-route-optimization/evaluation.png", caption: "All three algorithms compared on the same trip" },
+      { src: "/projects/quantum-route-optimization/cover.png", caption: "Grover search compared with brute force" },
+      { src: "/projects/quantum-route-optimization/search-space.png", caption: "Effect of searching only valid routes" },
+      { src: "/projects/quantum-route-optimization/qubits.png", caption: "Qubits needed for each distance precision" },
+      { src: "/projects/quantum-route-optimization/simulators.png", caption: "Time taken by each simulator" },
+      { src: "/projects/quantum-route-optimization/circuit.png", caption: "Grover circuit with three oracle calls" },
     ],
   },
   {
@@ -378,7 +622,7 @@ export const projects: Project[] = [
     period: "Mar 2026 - Apr 2026",
     status: "academic",
     featured: true,
-    weight: 3,
+    weight: 7,
     tech: ["Python", "scikit-learn", "Pandas", "Gradio", "Jupyter Notebook"],
     summary:
       "A loan-default prediction project built by a team of six for a data science course. I trained and evaluated Decision Tree and Random Forest models on 31,650 loan records.",
@@ -426,6 +670,8 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/Gechtyoeng/DATA-SCIENCE-CREDIT-SCORING", kind: "github" },
     ],
     gallery: [
+      { src: "/projects/alternative-credit-scoring/demo.png", caption: "Gradio demo: a borrower with a high risk of default" },
+      { src: "/projects/alternative-credit-scoring/demo-safe-loan.png", caption: "Gradio demo: a smaller loan predicted as safe" },
       { src: "/projects/alternative-credit-scoring/cover.png", caption: "Model performance comparison" },
       { src: "/projects/alternative-credit-scoring/confusion-matrices.png", caption: "Decision Tree and Random Forest confusion matrices" },
     ],
@@ -437,9 +683,9 @@ export const projects: Project[] = [
     category: "Web",
     role: "Frontend Developer (solo)",
     period: "Jan 2026 - Jun 2026",
-    status: "academic",
+    status: "hobby",
     featured: true,
-    weight: 6,
+    weight: 9,
     tech: ["React", "Chart.js", "Node.js", "Express.js", "Telegram Bot API"],
     summary:
       "A Khmer-first marketplace prototype that I built and deployed on my own, connecting farmers and buyers directly, with analytics, messaging and a Telegram bot.",
@@ -496,7 +742,7 @@ export const projects: Project[] = [
     period: "2025",
     status: "academic",
     featured: false,
-    weight: 9,
+    weight: 12,
     tech: ["React", "Vite", "Node.js", "Express", "Sequelize", "PostgreSQL", "JWT"],
     summary:
       "A full-stack web application that streamlines blood-bank operations — appointment scheduling, real-time availability, donor dashboards, inventory management and role-based access.",
@@ -516,14 +762,12 @@ export const projects: Project[] = [
     solution:
       "A role-aware platform: donors schedule appointments and track eligibility, staff run digital eligibility screening and blood-bag tracking, and admins manage inventory and roles — all backed by a PostgreSQL data model and JWT-secured API.",
     features: [
-      "JWT authentication with RBAC (Admin, Staff, Donor)",
-      "Appointment scheduling with calendar integration",
+      "Secure access by role: admin, staff and donor",
+      "Appointment scheduling with a calendar",
       "Real-time blood-type availability checks",
-      "Donor dashboard: history and eligibility status",
-      "Inventory management (CRUD) for blood stock",
+      "Donor dashboard with history and eligibility status",
+      "Blood stock inventory and blood-bag tracking",
       "Digital eligibility screening questionnaires",
-      "Blood-bag tracking with barcode / UUID generation",
-      "Educational hub for donation safety",
     ],
     contribution: [
       "Built the React (Vite) frontend and page-level layouts",
@@ -548,9 +792,9 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/sonika-tang/blood_donation", kind: "github" },
     ],
     gallery: [
-      { src: "/projects/blood-donation-system/cover.png", caption: "Home" },
-      { src: "/projects/blood-donation-system/scheduling.png", caption: "Donation scheduling" },
-      { src: "/projects/blood-donation-system/inventory.png", caption: "Inventory dashboard" },
+      { src: "/projects/blood-donation-system/cover.png", caption: "Home", pending: true },
+      { src: "/projects/blood-donation-system/scheduling.png", caption: "Donation scheduling", pending: true },
+      { src: "/projects/blood-donation-system/inventory.png", caption: "Inventory dashboard", pending: true },
     ],
   },
   {
@@ -562,7 +806,7 @@ export const projects: Project[] = [
     period: "Dec 2025 - Jan 2026",
     status: "academic",
     featured: true,
-    weight: 7,
+    weight: 10,
     tech: ["Flutter", "Dart", "Shared Preferences", "Figma"],
     summary:
       "A 100% offline Flutter app that helps students and young adults notice micro-risks — skipping meals, sleeping late, forgetting a helmet — before they accumulate into real problems.",
@@ -584,12 +828,11 @@ export const projects: Project[] = [
     solution:
       "A simple daily-logging app with a layered architecture. Users record risk events; basic decision logic detects frequent or increasing patterns; visual indicators and gentle reminders nudge safer choices — all fully offline with local storage.",
     features: [
-      "Fast daily risk-event logging",
-      "Pattern & trend analysis via decision logic",
-      "Visual risk-feedback indicators",
-      "Gentle, non-intrusive reminders",
-      "100% offline — no backend, API or internet required",
-      "Clean, consistent design system with reusable components",
+      "Fast daily logging of risky moments",
+      "Pattern and trend analysis from simple rules",
+      "Visual indicators that show the level of risk",
+      "Gentle reminders that do not interrupt",
+      "Works fully offline, with no account or internet needed",
     ],
     contribution: [
       "Designed the UI/UX in Figma and built it in Flutter",
@@ -612,79 +855,8 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", href: "https://github.com/sonika-tang/everyday_risk_analyzer", kind: "github" }],
     gallery: [
       { src: "/projects/everyday-risk-analyzer/screen-flow.png", caption: "Screen flow" },
-      { src: "/projects/everyday-risk-analyzer/add-risk.png", caption: "Add risk event" },
-      { src: "/projects/everyday-risk-analyzer/history.png", caption: "History & analysis" },
-    ],
-  },
-  {
-    slug: "face-recognition-research",
-    title: "Face Recognition Research",
-    subtitle: "Applied research exploring face-recognition techniques",
-    category: "Research",
-    role: "Researcher",
-    period: "2025",
-    status: "research",
-    featured: false,
-    weight: 10,
-    tech: [],
-    summary:
-      "Applied research investigating face-recognition methods and their practical trade-offs — accuracy, data handling and real-world constraints.",
-    indexNote: "Applied research · Researcher",
-    overview:
-      "A research effort exploring the fundamentals and practical challenges of face recognition — from data preparation and model selection to evaluation. This complements my engineering work with a more experimental, data-driven perspective.",
-    problem:
-      "Face-recognition systems must balance accuracy, robustness and ethical/data constraints, which is hard to reason about without hands-on experimentation.",
-    solution:
-      "A structured exploration using Python's data-science stack to prepare data, train and evaluate models, and reason about trade-offs and limitations.",
-    features: [
-      "Data preparation and preprocessing pipeline",
-      "Model experimentation and evaluation",
-      "Analysis of accuracy vs. practical constraints",
-    ],
-    contribution: [
-      "Conducted the research and experimentation",
-      "Built the data and evaluation pipeline",
-      "Analysed and documented results",
-    ],
-    challenges: [
-      "Data quality and preprocessing",
-      "Interpreting results responsibly",
-    ],
-    lessons: [
-      "Rigorous evaluation matters more than raw accuracy claims",
-      "Research discipline complements engineering practice",
-    ],
-    links: [],
-    gallery: [
-      { src: "/projects/face-recognition-research/cover.png", caption: "Research overview" },
-      { src: "/projects/face-recognition-research/charts.png", caption: "Evaluation charts" },
-    ],
-  },
-  {
-    slug: "greenlink",
-    title: "GreenLink",
-    subtitle: "A sustainability-focused digital initiative",
-    category: "Full-Stack",
-    role: "Developer",
-    period: "2025",
-    status: "academic",
-    featured: false,
-    weight: 11,
-    tech: [],
-    summary:
-      "GreenLink is a sustainability-oriented project connecting people around greener, more responsible everyday choices.",
-    indexNote: "Sustainability · Developer · details to add",
-    overview:
-      "GreenLink is a project focused on sustainability and community impact. Full write-up, screenshots and links to be added — this page is scaffolded so the story is ready to complete.",
-    problem: "Add the problem statement GreenLink set out to solve.",
-    solution: "Add the solution and approach GreenLink took.",
-    features: ["Add key features", "Add key features", "Add key features"],
-    contribution: ["Add your specific contributions"],
-    challenges: ["Add the main challenges"],
-    lessons: ["Add what you learned"],
-    links: [],
-    gallery: [
-      { src: "/projects/greenlink/cover.png", caption: "GreenLink" },
+      { src: "/projects/everyday-risk-analyzer/add-risk.png", caption: "Add risk event", pending: true },
+      { src: "/projects/everyday-risk-analyzer/history.png", caption: "History & analysis", pending: true },
     ],
   },
   {
@@ -696,7 +868,7 @@ export const projects: Project[] = [
     period: "Apr 2026",
     status: "academic",
     featured: false,
-    weight: 8,
+    weight: 11,
     tech: ["Flutter", "Dart", "Provider", "Firebase", "MVVM"],
     summary:
       "A Flutter bike-rental app with an interactive station map, live availability, bookings and subscription management — built on a clean MVVM architecture.",
@@ -734,7 +906,7 @@ export const projects: Project[] = [
     architecture:
       "MVVM Flutter app · Provider dependency injection · Firebase Realtime Database & Firestore · separate dev (mock) and prod (Firebase) entry points.",
     links: [{ label: "GitHub", href: "https://github.com/sonika-tang/Prebros_Bike_Rental", kind: "github" }],
-    gallery: [{ src: "/projects/prebros-bike-rental/cover.png", caption: "Map & booking" }],
+    gallery: [{ src: "/projects/prebros-bike-rental/cover.png", caption: "Map & booking", pending: true }],
   },
 ];
 
