@@ -30,6 +30,18 @@ export interface Badge {
 /** Self-study courses only, newest first. */
 export const certifications: Certification[] = [
   {
+    id: "space-sustainability-guidelines",
+    title: "Guidelines for the Long-term Sustainability of Outer Space Activities",
+    issuer: "United Nations Office for Outer Space Affairs, on UNODC Global eLearning",
+    date: "Dec 2026",
+    topic: "Space Sustainability",
+    description:
+      "An introduction to the 21 United Nations guidelines that help countries and organisations keep outer space safe and usable in the long term.",
+    image: "/certifications/space-sustainability-guidelines.png",
+    file: "/certifications/space-sustainability-guidelines.pdf",
+    verifyUrl: "https://elearningunodc.org/admin/tool/certificate/index.php?code=9431739318ST",
+  },
+  {
     id: "introduction-to-quantum-computing",
     title: "Introduction to Quantum Computing",
     issuer: "The Open University, OpenLearn",

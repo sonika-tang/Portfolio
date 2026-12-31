@@ -12,7 +12,7 @@ export default function Certifications() {
     <>
       <Seo
         title="Certifications"
-        description="Certificates from self-study courses in quantum computing, applied AI and sustainable development."
+        description="Certificates from self-study courses in quantum computing, applied AI, sustainable development and space sustainability."
         path="/certifications"
       />
       <PageHeader
